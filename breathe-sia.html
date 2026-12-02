@@ -4,20 +4,20 @@
 <title>نَفَس · هالة</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(circle at 50% 38%,#1a1405 0,#000 65%);color:#f2d27a;font-family:system-ui,"Noto Naskh Arabic",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:28px 16px;text-align:center;overflow:hidden}
+body{background:radial-gradient(circle at 50% 38%,#1a1405 0,#000 65%);color:#f2d27a;font-family:system-ui,"Noto Naskh Arabic",sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;padding:max(14px,2.5dvh) 16px max(18px,env(safe-area-inset-bottom));text-align:center;overflow-x:hidden;overflow-y:auto}
 .tag{color:#3ddc84;font-size:13px;letter-spacing:1px}
-h1{font-size:30px;font-weight:600;margin-top:6px}
-.stage{position:relative;width:280px;height:280px;display:flex;align-items:center;justify-content:center}
-.halo{position:absolute;width:250px;height:250px;border-radius:50%;border:2px solid rgba(242,210,122,.5);box-shadow:0 0 40px rgba(242,210,122,.35);transform:scale(.7);transition:transform 4s ease-in-out,opacity 4s;opacity:.35}
-.halo.b{border-color:rgba(242,210,122,.25);width:290px;height:290px;transition-duration:4.4s}
-.orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2b8,#e0b44a 55%,#7a5a12);box-shadow:0 0 50px rgba(224,180,74,.6);transform:scale(.6);transition:transform 4s ease-in-out}
+h1{font-size:clamp(22px,4.5dvh,30px);font-weight:600;margin-top:2px}
+.stage{position:relative;--s:min(280px,34dvh,80vw);width:var(--s);height:var(--s);flex:0 1 auto;display:flex;align-items:center;justify-content:center}
+.halo{position:absolute;width:89%;height:89%;border-radius:50%;border:2px solid rgba(242,210,122,.5);box-shadow:0 0 40px rgba(242,210,122,.35);transform:scale(.7);transition:transform 4s ease-in-out,opacity 4s;opacity:.35}
+.halo.b{border-color:rgba(242,210,122,.25);width:104%;height:104%;transition-duration:4.4s}
+.orb{width:54%;height:54%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2b8,#e0b44a 55%,#7a5a12);box-shadow:0 0 50px rgba(224,180,74,.6);transform:scale(.6);transition:transform 4s ease-in-out}
 .in .orb{transform:scale(1.25)}.in .halo{transform:scale(1.1);opacity:1}
 .hold .orb{transform:scale(1.25);transition-duration:2s}.hold .halo{transform:scale(1.1);opacity:1;transition-duration:2s}
 .out .orb{transform:scale(.6)}.out .halo{transform:scale(.7);opacity:.35}
-#phase{font-size:34px;min-height:44px}
-#line{font-size:17px;color:#cdb77a;min-height:50px;max-width:300px;line-height:1.6}
+#phase{font-size:clamp(24px,5dvh,34px);min-height:36px}
+#line{font-size:16px;color:#cdb77a;min-height:44px;max-width:300px;line-height:1.6}
 #count{color:#3ddc84;font-size:14px;min-height:20px}
-button{background:#e0b44a;color:#000;border:0;border-radius:30px;padding:14px 48px;font-size:20px;font-weight:700}
+button{flex:none;background:#e0b44a;color:#000;border:0;border-radius:30px;padding:12px 48px;font-size:20px;font-weight:700}
 .sp{position:fixed;width:3px;height:3px;border-radius:50%;background:#f2d27a;opacity:0;animation:tw 3s infinite}
 @keyframes tw{50%{opacity:.9}}
 </style></head><body>

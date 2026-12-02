@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نَفَس · هالة</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 50% 38%,#1a1405 0,#000 65%);color:#f2d27a;font-family:system-ui,"Noto Naskh Arabic",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:28px 16px;text-align:center;overflow:hidden}
+.tag{color:#3ddc84;font-size:13px;letter-spacing:1px}
+h1{font-size:30px;font-weight:600;margin-top:6px}
+.stage{position:relative;width:280px;height:280px;display:flex;align-items:center;justify-content:center}
+.halo{position:absolute;width:250px;height:250px;border-radius:50%;border:2px solid rgba(242,210,122,.5);box-shadow:0 0 40px rgba(242,210,122,.35);transform:scale(.7);transition:transform 4s ease-in-out,opacity 4s;opacity:.35}
+.halo.b{border-color:rgba(242,210,122,.25);width:290px;height:290px;transition-duration:4.4s}
+.orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2b8,#e0b44a 55%,#7a5a12);box-shadow:0 0 50px rgba(224,180,74,.6);transform:scale(.6);transition:transform 4s ease-in-out}
+.in .orb{transform:scale(1.25)}.in .halo{transform:scale(1.1);opacity:1}
+.hold .orb{transform:scale(1.25);transition-duration:2s}.hold .halo{transform:scale(1.1);opacity:1;transition-duration:2s}
+.out .orb{transform:scale(.6)}.out .halo{transform:scale(.7);opacity:.35}
+#phase{font-size:34px;min-height:44px}
+#line{font-size:17px;color:#cdb77a;min-height:50px;max-width:300px;line-height:1.6}
+#count{color:#3ddc84;font-size:14px;min-height:20px}
+button{background:#e0b44a;color:#000;border:0;border-radius:30px;padding:14px 48px;font-size:20px;font-weight:700}
+.sp{position:fixed;width:3px;height:3px;border-radius:50%;background:#f2d27a;opacity:0;animation:tw 3s infinite}
+@keyframes tw{50%{opacity:.9}}
+</style></head><body>
+<div><div class="tag">هالة · Halo</div><h1>نَفَس</h1></div>
+<div class="stage" id="stage"><div class="halo b"></div><div class="halo"></div><div class="orb"></div></div>
+<div><div id="phase">جاهز؟</div><div id="line">دقيقة هدوء. مهما وقعت، بتقوم تاني.</div><div id="count"></div></div>
+<button id="btn">ابدأ</button>
+<script>
+for(let i=0;i<22;i++){const s=document.createElement('div');s.className='sp';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';document.body.appendChild(s)}
+const lines=["مش هستسلم.","أنا أقوى من اللي مر بيا.","هقوم تاني.","زي التيتانيوم، مبتتكسرش.","النور جوايا لسه منور.","كل نفس بداية جديدة."];
+const st=document.getElementById('stage'),ph=document.getElementById('phase'),ln=document.getElementById('line'),ct=document.getElementById('count'),btn=document.getElementById('btn');
+let run=false,n=0,tm;
+const wait=ms=>new Promise(r=>tm=setTimeout(r,ms));
+async function loop(){
+ while(run){
+  ln.textContent=lines[n%lines.length];
+  st.className='stage in';ph.textContent='شهيق';await wait(4000);if(!run)break;
+  st.className='stage hold';ph.textContent='ثبّت';await wait(2000);if(!run)break;
+  st.className='stage out';ph.textContent='زفير';await wait(4000);if(!run)break;
+  n++;ct.textContent='أنفاس: '+n;
+ }
+}
+btn.onclick=()=>{ if(run){run=false;clearTimeout(tm);st.className='stage';ph.textContent='براحتك';btn.textContent='ابدأ';}
+ else{run=true;btn.textContent='وقف';loop();}};
+</script></body></html>

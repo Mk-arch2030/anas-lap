@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ميعاد · رفيق التواريخ</title>
+<meta name="description" content="ميعاد: رفيق تواريخ عربي بيشتغل من غير نت. اليوم بالهجري والميلادي، عدّاد مواعيد، الفرق بين تاريخين، وجمع وطرح الأيام والشهور.">
+<meta name="theme-color" content="#07090a">
+<style>
+:root{
+  --ink:#07090a; --ink2:#0c1110; --card:#0e1312;
+  --gold:#d4af37; --gold2:#f2d27a; --gold-dim:rgba(212,175,55,.22);
+  --cream:#efe6cf; --muted:rgba(239,230,207,.62); --line:rgba(212,175,55,.14);
+  --green:#3ddc84; --red:#e8795f;
+  --sys:system-ui,-apple-system,"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background-color:var(--ink);
+  background-image:
+    radial-gradient(760px 460px at 82% -12%, rgba(212,175,55,.10), transparent 72%),
+    radial-gradient(620px 420px at 4% 2%, rgba(61,220,132,.05), transparent 72%);
+  background-repeat:no-repeat;background-attachment:fixed;
+  color:var(--cream);font-family:var(--sys);font-size:16px;line-height:1.7;
+  min-height:100vh;overflow-x:hidden;
+  padding-bottom:calc(78px + env(safe-area-inset-bottom));
+}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select{font-family:inherit;font-size:inherit;color:inherit}
+.app{max-width:720px;margin:0 auto;padding:0 16px}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{
+  width:42px;height:46px;display:grid;place-items:center;flex:none;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  background:linear-gradient(160deg,rgba(212,175,55,.24),rgba(212,175,55,.05));
+  color:var(--gold2);font-weight:700;font-size:19px;line-height:1;
+}
+.brand b{display:block;font-size:20px;color:var(--gold2);line-height:1.3}
+.brand small{display:block;font-size:12px;color:var(--muted);letter-spacing:.5px}
+.mini{font-size:11.5px;color:var(--muted);text-align:left;line-height:1.5;max-width:52%;opacity:.9}
+
+/* ---------- tabs ---------- */
+.tabs{
+  position:fixed;inset-inline:0;bottom:0;z-index:20;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:rgba(9,12,11,.96);border-top:1px solid var(--gold-dim);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  backdrop-filter:blur(8px);
+}
+.tab{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:7px 2px;border-radius:12px;color:var(--muted);font-size:11.5px;
+  transition:color .2s,background .2s;
+}
+.tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-selected="true"]{color:var(--gold2);background:rgba(212,175,55,.10)}
+.tab:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+
+/* ---------- cards ---------- */
+.view{display:none;padding:10px 0 6px}
+.view.on{display:block;animation:rise .25s ease}
+@keyframes rise{from{transform:translateY(6px)}}
+.card{
+  background:linear-gradient(160deg,rgba(255,255,255,.038),rgba(255,255,255,.008));
+  border:1px solid var(--gold-dim);border-radius:16px;padding:18px;
+}
+.card + .card,.card + .list,.list + .card,.grid2 + .card{margin-top:12px}
+h3{font-size:15.5px;color:var(--gold);font-weight:600;margin-bottom:12px;letter-spacing:.2px}
+.k{font-size:12px;letter-spacing:1.4px;color:var(--gold);opacity:.9;display:block}
+.muted{color:var(--muted);font-size:14px}
+
+/* ---------- اليوم ---------- */
+.hero-card{text-align:center;padding:24px 18px 20px}
+.big-day{
+  font-size:64px;font-weight:700;line-height:1;color:var(--gold2);
+  letter-spacing:-2px;margin:6px 0 2px;
+  text-shadow:0 0 40px rgba(212,175,55,.25);
+}
+.hero-card h2{font-size:23px;font-weight:600;color:var(--cream)}
+.hero-card .muted{margin-top:2px}
+.stamp{
+  margin:14px 0 0;padding:11px 14px;border-radius:12px;
+  background:rgba(61,220,132,.06);border:1px solid rgba(61,220,132,.18);
+  color:var(--cream);font-size:13.5px;line-height:1.9;
+}
+.stamp b{color:var(--green);font-weight:600}
+.ghost{
+  margin-top:12px;border:1px solid rgba(212,175,55,.45);color:var(--gold);
+  border-radius:999px;padding:8px 18px;font-size:13px;transition:background .2s,color .2s;
+}
+.ghost:hover,.ghost:active{background:var(--gold);color:#100c02}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mini-card{padding:14px}
+.mini-card b{display:block;font-size:16px;color:var(--cream);margin-top:3px;line-height:1.55}
+.mini-card small{color:var(--muted);font-size:12px}
+
+/* ---------- المختار ---------- */
+.pk{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px}
+.pk select{
+  width:100%;appearance:none;-webkit-appearance:none;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;
+  padding:11px 8px;text-align:center;color:var(--cream);
+  background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+  background-position:calc(0% + 12px) calc(50% + 2px),calc(0% + 17px) calc(50% + 2px);
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+}
+.pk select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.field{
+  width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);
+  border-radius:10px;padding:12px 14px;color:var(--cream);
+}
+.field::placeholder{color:rgba(239,230,207,.35)}
+.field:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-color:transparent}
+.btn{
+  background:linear-gradient(180deg,#ffd98a,#e0b44a);color:#1b1206;font-weight:700;
+  border-radius:999px;padding:12px 22px;font-size:15px;flex:1;min-width:140px;
+  transition:transform .15s,filter .15s;
+}
+.btn:active{transform:scale(.985)}
+.btn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.btn.sec{background:none;border:1px solid rgba(212,175,55,.4);color:var(--gold);font-weight:600}
+.chip{
+  border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--muted);
+}
+.chip[aria-pressed="true"]{border-color:var(--gold);color:var(--gold2);background:rgba(212,175,55,.10)}
+
+/* ---------- العدّاد ---------- */
+.list{display:grid;gap:10px;margin-top:12px}
+.item{
+  display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;
+  background:linear-gradient(160deg,rgba(255,255,255,.038),rgba(255,255,255,.008));
+  border:1px solid var(--gold-dim);border-radius:14px;padding:14px 15px;
+}
+.item-main{min-width:0}
+.item-main b{display:block;font-size:15.5px;color:var(--cream);font-weight:600;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item-main span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.item-main span.hij{font-size:12px;opacity:.72}
+.item-days{text-align:center;min-width:62px}
+.item-days b{display:block;font-size:22px;line-height:1.1;color:var(--gold2)}
+.item-days span{font-size:11.5px;color:var(--muted)}
+.item-actions{grid-column:1 / -1;display:flex;gap:8px;justify-content:flex-start;
+  border-top:1px solid rgba(212,175,55,.10);padding-top:10px;margin-top:2px}
+.item-actions button{font-size:12.5px;color:var(--muted);border:1px solid var(--line);
+  border-radius:999px;padding:5px 13px}
+.item-actions button:hover{color:var(--gold);border-color:rgba(212,175,55,.4)}
+.item.past .item-days b{color:var(--red)}
+.item.soon .item-days b{color:var(--green)}
+.item.today .item-days b{font-size:17px}
+.empty{
+  text-align:center;padding:26px 18px;color:var(--muted);font-size:14px;line-height:1.9;
+  border:1px dashed rgba(212,175,55,.22);border-radius:14px;
+}
+.empty b{color:var(--gold2);display:block;margin-bottom:4px;font-size:15px}
+
+/* ---------- نتائج ---------- */
+.result{margin-top:12px;padding:16px;border-radius:14px;
+  background:rgba(61,220,132,.055);border:1px solid rgba(61,220,132,.18)}
+.result .big{font-size:26px;font-weight:700;color:var(--green);line-height:1.35}
+.result .big small{font-size:14px;color:var(--cream);font-weight:400;margin-inline-start:4px}
+.result ul{list-style:none;margin-top:10px;display:grid;gap:5px}
+.result li{font-size:14px;color:var(--cream);display:flex;justify-content:space-between;gap:10px;
+  border-top:1px solid rgba(255,255,255,.06);padding-top:5px}
+.result li span:first-child{color:var(--muted);white-space:nowrap}
+.result li span:last-child{color:var(--gold2)}
+.result li.wide{flex-direction:column;align-items:flex-start;gap:2px}
+.result li.wide span:last-child{color:var(--cream);font-size:13.5px}
+.warn{color:var(--red);font-size:13px;margin-top:8px}
+
+/* ---------- فوتر ---------- */
+.foot{padding:26px 0 10px;text-align:center;color:var(--muted);font-size:12px;line-height:1.9}
+.foot a{color:var(--gold)}
+
+/* ---------- شاشة كبيرة ---------- */
+@media (min-width:760px){
+  body{padding-bottom:0}
+  .app{max-width:860px;padding:0 24px}
+  .tabs{
+    position:static;display:flex;justify-content:center;gap:6px;
+    background:none;border:0;padding:14px 0 4px;backdrop-filter:none;
+  }
+  .tab{flex-direction:row;gap:8px;font-size:14px;padding:9px 18px;border-radius:999px;
+    border:1px solid transparent}
+  .tab[aria-selected="true"]{border-color:var(--gold-dim)}
+  .tab svg{width:19px;height:19px}
+  .grid2{grid-template-columns:repeat(4,1fr)}
+  .item{grid-template-columns:1fr auto auto;gap:16px}
+  .item-actions{grid-column:auto;border:0;padding:0;margin:0;flex-direction:column;gap:6px}
+  .hero-card{padding:30px 22px 26px}
+  .big-day{font-size:78px}
+}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">م</span>
+      <div><b>ميعاد</b><small>رفيق التواريخ</small></div>
+    </div>
+    <div class="mini" id="mini">—</div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="أقسام ميعاد">
+    <button class="tab" role="tab" id="tab-today" aria-controls="v-today" aria-selected="true" data-view="today">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+      <span>اليوم</span>
+    </button>
+    <button class="tab" role="tab" id="tab-count" aria-controls="v-count" aria-selected="false" data-view="count">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>
+      <span>عدّاد</span>
+    </button>
+    <button class="tab" role="tab" id="tab-between" aria-controls="v-between" aria-selected="false" data-view="between">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></svg>
+      <span>بين تاريخين</span>
+    </button>
+    <button class="tab" role="tab" id="tab-shift" aria-controls="v-shift" aria-selected="false" data-view="shift">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/></svg>
+      <span>أضف واطرح</span>
+    </button>
+  </nav>
+
+  <main>
+
+    <!-- ============ اليوم ============ -->
+    <section class="view on" id="v-today" role="tabpanel" aria-labelledby="tab-today">
+      <div class="card hero-card">
+        <span class="k">النهاردة</span>
+        <div class="big-day" id="tDay">—</div>
+        <h2 id="tWeekday">—</h2>
+        <p class="muted" id="tDate">—</p>
+        <div class="stamp" id="tStamp">—</div>
+        <button class="ghost" id="tCopy" type="button">انسخ البصمة</button>
+      </div>
+      <div class="grid2">
+        <div class="card mini-card"><span class="k">هجري</span><b id="tHijri">—</b><small id="tHijriSrc"></small></div>
+        <div class="card mini-card"><span class="k">يوم في السنة</span><b id="tDoy">—</b><small id="tDoyOf">—</small></div>
+        <div class="card mini-card"><span class="k">الأسبوع</span><b id="tWeek">—</b><small>أسبوع ISO</small></div>
+        <div class="card mini-card"><span class="k">باقي في السنة</span><b id="tLeft">—</b><small>يوم</small></div>
+      </div>
+    </section>
+
+    <!-- ============ العدّاد ============ -->
+    <section class="view" id="v-count" role="tabpanel" aria-labelledby="tab-count">
+      <div class="card">
+        <h3 id="cFormTitle">أضف ميعاد للعدّاد</h3>
+        <input class="field" id="cTitle" type="text" placeholder="اسم الميعاد (مثال: تجديد الرخصة)" maxlength="60" autocomplete="off">
+        <div class="pk" id="cPick" style="margin-top:10px"></div>
+        <div class="row">
+          <button class="btn" id="cAdd" type="button">ضيف للعدّاد</button>
+          <button class="btn sec" id="cCancel" type="button" style="display:none">إلغاء</button>
+        </div>
+      </div>
+      <div class="list" id="cList"></div>
+    </section>
+
+    <!-- ============ بين تاريخين ============ -->
+    <section class="view" id="v-between" role="tabpanel" aria-labelledby="tab-between">
+      <div class="card">
+        <h3>من تاريخ</h3>
+        <div class="pk" id="bFrom"></div>
+        <h3 style="margin-top:16px">إلى تاريخ</h3>
+        <div class="pk" id="bTo"></div>
+      </div>
+      <div class="result" id="bResult"></div>
+    </section>
+
+    <!-- ============ أضف واطرح ============ -->
+    <section class="view" id="v-shift" role="tabpanel" aria-labelledby="tab-shift">
+      <div class="card">
+        <h3>التاريخ الأساسي</h3>
+        <div class="pk" id="sBase"></div>
+        <div class="row" style="margin-top:14px">
+          <button class="chip" id="sDir" type="button" aria-pressed="true" style="min-width:86px">زد +</button>
+          <input class="field" id="sNum" type="number" inputmode="numeric" min="0" max="9999" value="30"
+                 style="width:96px;text-align:center;padding:10px 6px" aria-label="العدد">
+          <select class="field" id="sUnit" style="width:auto;padding:10px 12px" aria-label="الوحدة">
+            <option value="d">يوم</option>
+            <option value="w">أسبوع</option>
+            <option value="m">شهر</option>
+          </select>
+        </div>
+      </div>
+      <div class="result" id="sResult"></div>
+    </section>
+
+  </main>
+
+  <div class="foot">
+    ميعاد · من مختبر أنس<br>
+    كل حاجة بتتخزن على جهازك انت، والصفحة بتشتغل من غير نت.
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* =====================================================
+     1) قلب التواريخ — دوال خالصة، بتشتغل على UTC
+     ===================================================== */
+  var DAY = 86400000;
+  var WD = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var GM = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var HM = ['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function isLeap(y){ return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
+  function daysInMonth(y, m){
+    return [31, isLeap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+  }
+  /* تاريخ كـ {y,m,d,t} حيث t = منتصف ليل UTC */
+  function mk(y, m, d){ return { y: y, m: m, d: d, t: Date.UTC(y, m - 1, d) }; }
+  function fromTime(t){
+    var dt = new Date(t);
+    return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate(), t: t };
+  }
+  function parseISO(s){
+    var p = String(s || '').split('-');
+    if (p.length !== 3) return null;
+    var y = +p[0], m = +p[1], d = +p[2];
+    if (!y || !m || !d || m < 1 || m > 12 || d < 1 || d > daysInMonth(y, m)) return null;
+    return mk(y, m, d);
+  }
+  function iso(o){ return o.y + '-' + pad2(o.m) + '-' + pad2(o.d); }
+  function addDays(o, n){ return fromTime(o.t + n * DAY); }
+  function addWeeks(o, n){ return addDays(o, n * 7); }
+  function addMonths(o, n){
+    var idx = o.m - 1 + n;
+    var y = o.y + Math.floor(idx / 12);
+    var m = ((idx % 12) + 12) % 12 + 1;
+    return mk(y, m, Math.min(o.d, daysInMonth(y, m)));
+  }
+  function diffDays(a, b){ return Math.round((b.t - a.t) / DAY); }
+  function weekday(o){ return new Date(o.t).getUTCDay(); }
+  function dayOfYear(o){ return Math.round((o.t - Date.UTC(o.y, 0, 1)) / DAY) + 1; }
+  function yearLength(y){ return isLeap(y) ? 366 : 365; }
+  function isoWeek(o){
+    var dow = (weekday(o) + 6) % 7;              /* 0 = الاثنين */
+    var thu = fromTime(o.t + (3 - dow) * DAY);   /* خميس نفس الأسبوع */
+    var jan1 = Date.UTC(thu.y, 0, 1);
+    return Math.floor((thu.t - jan1) / DAY / 7) + 1;
+  }
+  function monthsBetween(a, b){
+    var neg = b.t < a.t;
+    var s = neg ? b : a, e = neg ? a : b;
+    var months = (e.y - s.y) * 12 + (e.m - s.m);
+    if (e.d < s.d) months--;
+    var anchor = addMonths(s, months);
+    return { months: months, days: diffDays(anchor, e), negative: neg };
+  }
+  /* الهجري: محرك المتصفح الأول (أم القرى)، وإلا حساب حسابي احتياطي */
+  function hijriFallback(o){
+    var jd = Math.floor(o.t / DAY) + 2440588;
+    var l = jd - 1948440 + 10632;
+    var n = Math.floor((l - 1) / 10631);
+    l = l - 10631 * n + 354;
+    var j = Math.floor((10985 - l) / 5316) * Math.floor((50 * l) / 17719) +
+            Math.floor(l / 5670) * Math.floor((43 * l) / 15238);
+    l = l - Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50) -
+        Math.floor(j / 16) * Math.floor((15238 * j) / 43) + 29;
+    var m = Math.floor((24 * l) / 709);
+    var d = l - Math.floor((709 * m) / 24);
+    var y = 30 * n + j - 30;
+    return { y: y, m: m, d: d, name: HM[Math.min(Math.max(m, 1), 12) - 1], src: 'حساب' };
+  }
+  function hijri(o){
+    try{
+      if (typeof Intl === 'undefined' || !Intl.DateTimeFormat) throw 0;
+      var f = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',
+        { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' });
+      var parts = f.formatToParts(new Date(o.t)), got = {};
+      for (var i = 0; i < parts.length; i++) got[parts[i].type] = parts[i].value;
+      var hd = parseInt(got.day, 10), hy = parseInt(got.year, 10), hm = parseInt(got.month, 10);
+      if (!hd || !hy || !hm) throw 0;
+      return { y: hy, m: hm, d: hd, name: HM[Math.min(Math.max(hm, 1), 12) - 1], src: 'أم القرى' };
+    }catch(e){ return hijriFallback(o); }
+  }
+
+  /* نصوص جاهزة */
+  function fmtFull(o){ return WD[weekday(o)] + ' ' + o.d + ' ' + GM[o.m - 1] + ' ' + o.y; }
+  function fmtShort(o){ return o.d + ' ' + GM[o.m - 1] + ' ' + o.y; }
+  function fmtHijri(o){ var h = hijri(o); return h.d + ' ' + h.name + ' ' + h.y + ' هـ'; }
+  function fmtStamp(o){
+    return fmtFull(o) + ' · ' + fmtHijri(o) +
+           ' · يوم ' + dayOfYear(o) + ' من ' + yearLength(o.y) +
+           ' · الأسبوع ' + isoWeek(o);
+  }
+  function todayLocal(){
+    var n = new Date();
+    return mk(n.getFullYear(), n.getMonth() + 1, n.getDate());
+  }
+
+  /* =====================================================
+     2) منتقي التاريخ: 3 قوائم بالعربي
+     ===================================================== */
+  function Picker(el, initial, onChange){
+    var state = parseISO(initial) || todayLocal();
+    var self = this;
+    el.innerHTML =
+      '<select aria-label="اليوم" data-p="d"></select>' +
+      '<select aria-label="الشهر" data-p="m"></select>' +
+      '<select aria-label="السنة" data-p="y"></select>';
+    var sd = el.querySelector('[data-p="d"]'),
+        sm = el.querySelector('[data-p="m"]'),
+        sy = el.querySelector('[data-p="y"]');
+    var thisYear = todayLocal().y;
+    var years = [];
+    for (var y = thisYear - 8; y <= thisYear + 16; y++) years.push(y);
+    if (years.indexOf(state.y) < 0) { years.push(state.y); years.sort(function(a,b){return a-b;}); }
+    sy.innerHTML = years.map(function(v){ return '<option value="' + v + '">' + v + '</option>'; }).join('');
+    sm.innerHTML = GM.map(function(n, i){ return '<option value="' + (i + 1) + '">' + n + '</option>'; }).join('');
+
+    function fillDays(){
+      var max = daysInMonth(state.y, state.m), html = '';
+      for (var d = 1; d <= max; d++) html += '<option value="' + d + '">' + d + '</option>';
+      sd.innerHTML = html;
+      if (state.d > max) state.d = max;
+      sd.value = String(state.d);
+    }
+    function sync(){
+      sy.value = String(state.y); sm.value = String(state.m);
+      fillDays(); sd.value = String(state.d);
+    }
+    function read(){
+      state = mk(+sy.value, +sm.value, +sd.value);
+      if (+sd.value > daysInMonth(state.y, state.m)) { state.d = daysInMonth(state.y, state.m); }
+      state = mk(state.y, state.m, Math.min(+sd.value, daysInMonth(state.y, state.m)));
+      sync();
+      if (onChange) onChange(self);
+    }
+    sd.addEventListener('change', read);
+    sm.addEventListener('change', function(){ fillDays(); read(); });
+    sy.addEventListener('change', function(){ fillDays(); read(); });
+    sync();
+
+    this.get = function(){ return state; };
+    this.set = function(v){
+      var p = parseISO(v) || (v && v.y ? v : null);
+      if (!p) return;
+      state = mk(p.y, p.m, p.d);
+      if (!Array.prototype.some.call(sy.options, function(o){ return +o.value === state.y; })){
+        var opt = document.createElement('option'); opt.value = String(state.y); opt.textContent = state.y;
+        sy.appendChild(opt);
+        var arr = Array.prototype.map.call(sy.options, function(o){ return +o.value; }).sort(function(a,b){return a-b;});
+        sy.innerHTML = arr.map(function(v2){ return '<option value="' + v2 + '">' + v2 + '</option>'; }).join('');
+      }
+      sync();
+    };
+    this.elm = el;
+  }
+
+  /* =====================================================
+     3) التخزين — على الجهاز، ولو ممنوع بنشتغل في الذاكرة
+     ===================================================== */
+  var KEY = 'miiad.v1';
+  var storeOK = true;
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.filter(function(x){ return x && x.title && parseISO(x.date); }) : [];
+    }catch(e){ storeOK = false; return []; }
+  }
+  function save(arr){
+    try{ localStorage.setItem(KEY, JSON.stringify(arr)); storeOK = true; }
+    catch(e){ storeOK = false; }
+  }
+
+  /* =====================================================
+     4) العرض
+     ===================================================== */
+  var $ = function(id){ return document.getElementById(id); };
+  var items = load();
+  var editing = null;   /* id اللي بنعدله */
+
+  /* ---- اليوم ---- */
+  function renderToday(){
+    var o = todayLocal();
+    $('tDay').textContent = o.d;
+    $('tWeekday').textContent = WD[weekday(o)];
+    $('tDate').textContent = GM[o.m - 1] + ' ' + o.y;
+    $('tStamp').innerHTML = '<b>بصمة اليوم:</b> ' + fmtStamp(o);
+    $('tHijri').textContent = fmtHijri(o);
+    $('tHijriSrc').textContent = hijri(o).src;
+    $('tDoy').textContent = dayOfYear(o);
+    $('tDoyOf').textContent = 'من ' + yearLength(o.y);
+    $('tWeek').textContent = isoWeek(o);
+    $('tLeft').textContent = yearLength(o.y) - dayOfYear(o);
+    $('mini').innerHTML = fmtFull(o) + '<br>' + fmtHijri(o);
+  }
+  $('tCopy').addEventListener('click', function(){
+    var txt = fmtStamp(todayLocal()), btn = this, old = btn.textContent;
+    function done(ok){ btn.textContent = ok ? 'اتنسخت ✓' : 'متنسختش، حددها بإيدك';
+      setTimeout(function(){ btn.textContent = old; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ done(false); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta); done(ok);
+    }
+  });
+
+  /* ---- العدّاد ---- */
+  var cPicker = new Picker($('cPick'), iso(addDays(todayLocal(), 30)), null);
+
+  function daysLabel(n){
+    var a = Math.abs(n);
+    if (n > 0) return a === 1 ? 'باقي يوم' : (a === 2 ? 'باقي يومين' : 'أيام باقية');
+    return a === 1 ? 'يوم فات' : (a === 2 ? 'يومين فاتوا' : 'أيام فاتت');
+  }
+  function renderList(){
+    var box = $('cList'), today = todayLocal();
+    if (!items.length){
+      box.innerHTML = '<div class="empty"><b>العدّاد فاضي</b>' +
+        'ضيف أول ميعاد من الفورم اللي فوق، وهو هيفضل محفوظ على جهازك.</div>';
+      return;
+    }
+    var sorted = items.slice().sort(function(a, b){
+      var da = Math.abs(diffDays(today, parseISO(a.date)));
+      var db = Math.abs(diffDays(today, parseISO(b.date)));
+      var pa = diffDays(today, parseISO(a.date)) < 0, pb = diffDays(today, parseISO(b.date)) < 0;
+      if (pa !== pb) return pa ? 1 : -1;      /* الجاي الأول */
+      return da - db;
+    });
+    box.innerHTML = sorted.map(function(it){
+      var d = parseISO(it.date), n = diffDays(today, d);
+      var cls = n === 0 ? 'today' : (n < 0 ? 'past' : (n <= 7 ? 'soon' : ''));
+      var label, big;
+      if (n === 0){ big = 'النهاردة'; label = 'ده ميعاده'; }
+      else { big = Math.abs(n); label = daysLabel(n); }
+      return '<article class="item ' + cls + '" data-id="' + it.id + '">' +
+        '<div class="item-main"><b>' + esc(it.title) + '</b>' +
+          '<span>' + fmtFull(d) + '</span>' +
+          '<span class="hij">' + fmtHijri(d) + '</span></div>' +
+        '<div class="item-days"><b>' + big + '</b><span>' + label + '</span></div>' +
+        '<div class="item-actions">' +
+          '<button type="button" data-act="edit">تعديل</button>' +
+          '<button type="button" data-act="del">مسح</button>' +
+        '</div></article>';
+    }).join('');
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+  function uid(){ return 'i' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); }
+
+  function resetForm(){
+    editing = null;
+    $('cFormTitle').textContent = 'أضف ميعاد للعدّاد';
+    $('cTitle').value = '';
+    $('cAdd').textContent = 'ضيف للعدّاد';
+    $('cCancel').style.display = 'none';
+    cPicker.set(iso(addDays(todayLocal(), 30)));
+  }
+  $('cAdd').addEventListener('click', function(){
+    var title = $('cTitle').value.trim();
+    if (!title){ $('cTitle').focus(); $('cTitle').style.borderColor = 'rgba(232,121,95,.7)'; return; }
+    $('cTitle').style.borderColor = '';
+    var date = iso(cPicker.get());
+    if (editing){
+      items = items.map(function(x){ return x.id === editing ? { id: x.id, title: title, date: date } : x; });
+    } else {
+      items.push({ id: uid(), title: title, date: date });
+    }
+    save(items); resetForm(); renderList();
+  });
+  $('cCancel').addEventListener('click', resetForm);
+
+  $('cList').addEventListener('click', function(ev){
+    var btn = ev.target.closest('button[data-act]');
+    if (!btn) return;
+    var art = btn.closest('.item'), id = art.getAttribute('data-id');
+    var it = items.filter(function(x){ return x.id === id; })[0];
+    if (!it) return;
+    if (btn.getAttribute('data-act') === 'del'){
+      items = items.filter(function(x){ return x.id !== id; });
+      if (editing === id) resetForm();
+      save(items); renderList();
+    } else {
+      editing = id;
+      $('cFormTitle').textContent = 'بتعدّل: ' + it.title;
+      $('cTitle').value = it.title;
+      $('cAdd').textContent = 'احفظ التعديل';
+      $('cCancel').style.display = '';
+      cPicker.set(it.date);
+      $('cTitle').focus();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  /* ---- بين تاريخين ---- */
+  var bFrom = new Picker($('bFrom'), iso(todayLocal()), renderBetween);
+  var bTo = new Picker($('bTo'), iso(addDays(todayLocal(), 30)), renderBetween);
+  function renderBetween(){
+    var a = bFrom.get(), b = bTo.get();
+    var days = diffDays(a, b), abs = Math.abs(days);
+    var mb = monthsBetween(a, b);
+    var weeks = Math.floor(abs / 7), rest = abs % 7;
+    var neg = days < 0;
+    var html = '<div class="big">' + abs + ' <small>يوم</small></div><ul>' +
+      '<li><span>بالأسابيع</span><span>' + weeks + ' أسبوع' + (rest ? ' و ' + rest + ' يوم' : '') + '</span></li>' +
+      '<li><span>بالشهور الميلادية</span><span>' +
+        (mb.months === 0 ? 'أقل من شهر (' + mb.days + ' يوم)' :
+          mb.months + ' شهر' + (mb.days ? ' و ' + mb.days + ' يوم' : '')) + '</span></li>' +
+      '<li><span>الأول</span><span>' + fmtFull(a) + '</span></li>' +
+      '<li><span>التاني</span><span>' + fmtFull(b) + '</span></li>' +
+      '<li class="wide"><span>الهجري</span><span>' + fmtHijri(a) + ' ← ' + fmtHijri(b) + '</span></li>' +
+      '</ul>';
+    if (neg) html += '<p class="warn">التاريخ التاني قبل الأول، فالحساب ماشي بالعكس.</p>';
+    if (abs === 0) html = '<div class="big">نفس اليوم <small>مفيش فرق</small></div><ul>' +
+      '<li><span>التاريخ</span><span>' + fmtFull(a) + '</span></li>' +
+      '<li><span>الهجري</span><span>' + fmtHijri(a) + '</span></li></ul>';
+    $('bResult').innerHTML = html;
+  }
+
+  /* ---- أضف واطرح ---- */
+  var sBase = new Picker($('sBase'), iso(todayLocal()), renderShift);
+  var sDir = $('sDir'), sNum = $('sNum'), sUnit = $('sUnit');
+  function renderShift(){
+    var base = sBase.get();
+    var n = parseInt(sNum.value, 10);
+    if (isNaN(n) || n < 0) n = 0;
+    if (n > 9999) n = 9999;
+    var sign = sDir.getAttribute('aria-pressed') === 'true' ? 1 : -1;
+    var unit = sUnit.value, out;
+    if (unit === 'd') out = addDays(base, sign * n);
+    else if (unit === 'w') out = addWeeks(base, sign * n);
+    else out = addMonths(base, sign * n);
+    var unitName = unit === 'd' ? 'يوم' : (unit === 'w' ? 'أسبوع' : 'شهر');
+    var clamped = (unit === 'm' && n > 0 && out.d !== base.d);
+    $('sResult').innerHTML =
+      '<div class="big">' + fmtFull(out) + '</div><ul>' +
+      '<li><span>من</span><span>' + fmtFull(base) + '</span></li>' +
+      '<li><span>الحساب</span><span>' + (sign > 0 ? 'زدنا ' : 'طرحنا ') + n + ' ' + unitName + '</span></li>' +
+      '<li><span>الهجري</span><span>' + fmtHijri(out) + '</span></li>' +
+      '<li><span>يوم في السنة</span><span>' + dayOfYear(out) + ' · الأسبوع ' + isoWeek(out) + '</span></li>' +
+      '</ul>' +
+      (clamped ? '<p class="warn">الشهر أقصر من اليوم المطلوب، فثبّتنا آخر يوم فيه (' + out.d + ').</p>' : '');
+  }
+  sDir.addEventListener('click', function(){
+    var plus = this.getAttribute('aria-pressed') === 'true';
+    this.setAttribute('aria-pressed', plus ? 'false' : 'true');
+    this.textContent = plus ? 'اطرح −' : 'زد +';
+    renderShift();
+  });
+  sNum.addEventListener('input', renderShift);
+  sUnit.addEventListener('change', renderShift);
+
+  /* ---- التنقل ---- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var NAMES = ['today', 'count', 'between', 'shift'];
+  function paintTabs(name){
+    tabs.forEach(function(t){
+      var on = t.getAttribute('data-view') === name;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      var v = $('v-' + t.getAttribute('data-view'));
+      if (v) v.classList.toggle('on', on);
+    });
+    if (name === 'between') renderBetween();
+    if (name === 'shift') renderShift();
+    if (name === 'count') renderList();
+  }
+  function show(name){
+    if (NAMES.indexOf(name) < 0) name = 'today';
+    paintTabs(name);
+    try{ history.replaceState(null, '', '#' + name); }
+    catch(e){ if (location.hash !== '#' + name) location.hash = name; }
+    window.scrollTo(0, 0);
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ show(t.getAttribute('data-view')); });
+  });
+  window.addEventListener('hashchange', function(){
+    paintTabs((location.hash || '').replace('#', '') || 'today');
+  });
+
+  /* ---- الإقلاع ---- */
+  paintTabs((NAMES.indexOf((location.hash || '').replace('#', '')) >= 0)
+    ? (location.hash || '').replace('#', '') : 'today');
+  renderToday();
+  renderList();
+  renderBetween();
+  renderShift();
+  if (!storeOK){
+    var note = document.createElement('p');
+    note.className = 'warn';
+    note.style.textAlign = 'center';
+    note.textContent = 'المتصفح مانع التخزين هنا، فالمواعيد هتفضل في الصفحة بس ومش هتتحفظ.';
+    $('v-count').prepend(note);
+  }
+
+  /* ---- للمختبر: الدوال دي بتتستخدم في صفحة الاختبارات ---- */
+  window.MIAD = {
+    mk: mk, parseISO: parseISO, iso: iso, daysInMonth: daysInMonth, isLeap: isLeap,
+    addDays: addDays, addWeeks: addWeeks, addMonths: addMonths, diffDays: diffDays,
+    weekday: weekday, dayOfYear: dayOfYear, isoWeek: isoWeek, monthsBetween: monthsBetween,
+    hijri: hijri, hijriFallback: hijriFallback, fmtFull: fmtFull, fmtHijri: fmtHijri,
+    fmtStamp: fmtStamp, todayLocal: todayLocal, WD: WD, GM: GM
+  };
+})();
+</script>
+</body>
+</html>

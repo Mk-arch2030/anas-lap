@@ -131,6 +131,13 @@ h1{
   box-shadow:0 0 16px rgba(246,196,105,.75);
 }
 
+.m-cal{width:44px;height:44px;border:1px solid rgba(242,210,122,.5);border-radius:11px;position:relative;
+  background:linear-gradient(180deg,rgba(212,175,55,.30),rgba(212,175,55,.03) 58%)}
+.m-cal::after{content:"";position:absolute;left:7px;right:7px;top:14px;height:1px;background:rgba(242,210,122,.4)}
+.m-cal i{position:absolute;bottom:11px;width:6px;height:6px;border-radius:2px;background:var(--gold2);opacity:.9}
+.m-cal i:first-child{right:9px}
+.m-cal i:last-child{left:9px}
+
 /* ---------- log ---------- */
 .log{list-style:none;border-top:1px solid var(--gold-dim)}
 .log li{
@@ -149,7 +156,7 @@ footer a{color:var(--gold);border-bottom:1px solid rgba(212,175,55,.35)}
 
 /* ---------- wide ---------- */
 @media (min-width:760px){
-  .grid{grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:16px}
   .card{grid-template-columns:1fr;grid-template-areas:"motif" "head" "desc" "cta";
     align-items:start;gap:0;padding:26px 24px 22px}
   .motif{width:78px;height:78px;margin-bottom:16px}
@@ -165,6 +172,11 @@ footer a{color:var(--gold);border-bottom:1px solid rgba(212,175,55,.35)}
 }
 @media (min-width:1000px){
   .hero{padding-top:96px}
+  .grid{grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{padding:22px 18px 18px}
+  .card h3{font-size:21px}
+  .card-desc{font-size:14.5px}
+  .motif{width:66px;height:66px;margin-bottom:12px}
 }
 @media (prefers-reduced-motion:reduce){
   .pulse path{animation:none;stroke-dasharray:none}
@@ -190,7 +202,7 @@ footer a{color:var(--gold);border-bottom:1px solid rgba(212,175,55,.35)}
     <div class="sec-head">
       <h2>التجارب</h2>
       <span class="rule"></span>
-      <span class="count">٣ تجارب</span>
+      <span class="count">٤ تجارب</span>
     </div>
     <div class="grid">
 
@@ -224,6 +236,16 @@ footer a{color:var(--gold);border-bottom:1px solid rgba(212,175,55,.35)}
         <span class="cta">افتح</span>
       </a>
 
+      <a class="card" href="miad.html">
+        <span class="motif" aria-hidden="true"><span class="m-cal"><i></i><i></i></span></span>
+        <span class="card-body">
+          <span class="card-k">ميعاد ٠٤</span>
+          <h3>ميعاد</h3>
+        </span>
+        <span class="card-desc">تطبيق تواريخ بالعربي بيشتغل من غير نت: بصمة اليوم بالهجري، عدّاد مواعيدك، الفرق بين تاريخين، وجمع وطرح الأيام والشهور.</span>
+        <span class="cta">افتح</span>
+      </a>
+
     </div>
   </section>
 
@@ -254,12 +276,17 @@ footer a{color:var(--gold);border-bottom:1px solid rgba(212,175,55,.35)}
         <time>6 ديسمبر 2026</time>
         <div><b>الباب الأمامي</b><span>الصفحة اللي إنت فيها، ومعاها «نَفَس · صباح»: نفس الروح، ومزاج الصبح.</span></div>
       </li>
+      <li>
+        <time>6 ديسمبر 2026</time>
+        <div><b>ميعاد</b><span>رفيق تواريخ أوفلاين: بصمة اليوم بالهجري، عدّاد مواعيد بيتحفظ على جهازك، الفرق بين تاريخين، وجمع وطرح الأيام والشهور.</span></div>
+      </li>
     </ol>
   </section>
 
   <footer>
     <p>مختبر أنس · مساحة تجريب داخل <a href="https://mk-arch2030.github.io/RobY_BoT_FactorY-NE/">مصنع الروبي</a></p>
-    <p class="fine">كل صفحة هنا ملف واحد، بتشتغل على الموبايل زي الكمبيوتر، ومن غير أي حساب.</p>
+    <p class="fine">كل صفحة هنا ملف واحد، بتشتغل على الموبايل زي الكمبيوتر، ومن غير أي حساب.<br>
+      <a href="tests.html">اختبارات ميعاد</a></p>
   </footer>
 
 </div>

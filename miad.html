@@ -194,6 +194,15 @@ h3{font-size:15.5px;color:var(--gold);font-weight:600;margin-bottom:12px;letter-
   .hero-card{padding:30px 22px 26px}
   .big-day{font-size:78px}
 }
+.srow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:14px}
+.srow #sNum{width:100%}
+@media (max-width:359px){
+  .grid2{gap:8px}
+  .mini-card{padding:11px 10px}
+  .mini-card b{font-size:14px;line-height:1.45}
+  .mini-card small{font-size:11px}
+  .big-day{font-size:64px}
+}
 @media (prefers-reduced-motion:reduce){.view.on{animation:none}}
 </style>
 </head>
@@ -277,10 +286,10 @@ h3{font-size:15.5px;color:var(--gold);font-weight:600;margin-bottom:12px;letter-
       <div class="card">
         <h3>التاريخ الأساسي</h3>
         <div class="pk" id="sBase"></div>
-        <div class="row" style="margin-top:14px">
-          <button class="chip" id="sDir" type="button" aria-pressed="true" style="min-width:86px">زد +</button>
+        <div class="srow">
+          <button class="chip" id="sDir" type="button" aria-pressed="true" style="min-width:80px">زد +</button>
           <input class="field" id="sNum" type="number" inputmode="numeric" min="0" max="9999" value="30"
-                 style="width:96px;text-align:center;padding:10px 6px" aria-label="العدد">
+                 style="text-align:center;padding:10px 6px" aria-label="العدد">
           <select class="field" id="sUnit" style="width:auto;padding:10px 12px" aria-label="الوحدة">
             <option value="d">يوم</option>
             <option value="w">أسبوع</option>

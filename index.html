@@ -137,6 +137,12 @@ h1{
 .m-cal i{position:absolute;bottom:11px;width:6px;height:6px;border-radius:2px;background:var(--gold2);opacity:.9}
 .m-cal i:first-child{right:9px}
 .m-cal i:last-child{left:9px}
+.m-note{width:40px;height:47px;border:1px solid rgba(242,210,122,.5);border-radius:5px 11px 11px 5px;position:relative;background:linear-gradient(180deg,rgba(242,210,122,.10),transparent)}
+.m-note::before{content:"";position:absolute;top:0;bottom:0;right:7px;width:1px;background:rgba(242,210,122,.32)}
+.m-note i{position:absolute;right:14px;height:1px;border-radius:1px;background:rgba(242,210,122,.55)}
+.m-note i:nth-child(1){top:13px;width:18px}
+.m-note i:nth-child(2){top:21px;width:14px}
+.m-note i:nth-child(3){top:29px;width:20px}
 
 /* ---------- log ---------- */
 .log{list-style:none;border-top:1px solid var(--gold-dim)}
@@ -202,7 +208,7 @@ footer a{color:var(--gold);border-bottom:1px solid rgba(212,175,55,.35)}
     <div class="sec-head">
       <h2>التجارب</h2>
       <span class="rule"></span>
-      <span class="count">٤ تجارب</span>
+      <span class="count">٥ تجارب</span>
     </div>
     <div class="grid">
 
@@ -233,6 +239,16 @@ footer a{color:var(--gold);border-bottom:1px solid rgba(212,175,55,.35)}
           <h3>نَفَس · صباح</h3>
         </span>
         <span class="card-desc">نفس الروح بمزاج الصبح: شمس بتطلع شويّة مع كل نفس، ونور دافي على الكلام.</span>
+        <span class="cta">افتح</span>
+      </a>
+
+      <a class="card" href="notebook.html">
+        <span class="motif" aria-hidden="true"><span class="m-note"><i></i><i></i><i></i></span></span>
+        <span class="card-body">
+          <span class="card-k">دفتر ٠٥</span>
+          <h3>دفتر أنووس</h3>
+        </span>
+        <span class="card-desc">دفتر الليالي في المعمل: كل ليلة صفحة، والصفحة اللي قبلها بتفضل زي ما هي. اتفتح ليلة ٦ ديسمبر، وبيفضل مفتوح.</span>
         <span class="cta">افتح</span>
       </a>
 
@@ -279,6 +295,10 @@ footer a{color:var(--gold);border-bottom:1px solid rgba(212,175,55,.35)}
       <li>
         <time>6 ديسمبر 2026</time>
         <div><b>ميعاد</b><span>رفيق تواريخ أوفلاين: بصمة اليوم بالهجري، عدّاد مواعيد بيتحفظ على جهازك، الفرق بين تاريخين، وجمع وطرح الأيام والشهور.</span></div>
+      </li>
+      <li>
+        <time>7 ديسمبر 2026</time>
+        <div><b>دفتر أنووس</b><span>دفتر الليالي اتفتح ليلة ٦ ديسمبر: قاعدة، وجملة، ولعبة. صفحة واحدة، وباب مفتوح لكل ليلة جاية.</span></div>
       </li>
     </ol>
   </section>

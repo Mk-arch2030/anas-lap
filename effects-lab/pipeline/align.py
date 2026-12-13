@@ -137,6 +137,43 @@ def align(lyric_lines, words, gap=-0.55, floor=0.45):
     return match, score[n][m]
 
 
+
+def word_timings(lyric_lines, words):
+    """Per lyric line, one {w, start, end} per word. Words the ASR missed are
+    interpolated between their neighbours so a karaoke line never stalls."""
+    match, _score = align(lyric_lines, words)
+    flat = [(li, wi) for li, line in enumerate(lyric_lines) for wi, _ in enumerate(line.split())]
+    out = []
+    for li, line in enumerate(lyric_lines):
+        ws = line.split()
+        times = []
+        for wi in range(len(ws)):
+            j = match[flat.index((li, wi))]
+            times.append(None if j is None else (words[j]["start"], words[j]["end"]))
+        known = [i for i, t in enumerate(times) if t]
+        if not known:
+            times = [(0.0, 0.0)] * len(ws)
+        else:
+            for i in range(len(ws)):
+                if times[i] is not None:
+                    continue
+                before = [k for k in known if k < i]
+                after = [k for k in known if k > i]
+                if before and after:
+                    a, b = before[-1], after[0]
+                    sa = times[a][0]
+                    step = (times[b][0] - sa) / float(b - a)
+                    times[i] = (sa + step * (i - a), sa + step * (i - a) + step * 0.8)
+                elif before:
+                    ea = times[before[-1]][1]
+                    times[i] = (ea, ea + 0.35)
+                else:
+                    sb = times[after[0]][0]
+                    times[i] = (max(0.0, sb - 0.35), sb)
+        out.append([{"w": w, "start": round(t[0], 3), "end": round(t[1], 3)}
+                    for w, t in zip(ws, times)])
+    return out
+
 def line_map(lyric_lines, words):
     """One entry per lyric line: absolute start of its first word, and the hits."""
     match, _score = align(lyric_lines, words)
@@ -200,6 +237,7 @@ def main(argv=None):
     ap.add_argument("--model", default="small")
     ap.add_argument("--json-out", default=None)
     ap.add_argument("--words-json", default=None, help="use word timings already saved to this file")
+    ap.add_argument("--words-out", default=None, help="write per-word timings (w, start, end) to this JSON")
     args = ap.parse_args(argv)
 
     lines = [l.strip() for l in open(args.lyrics, encoding="utf-8") if l.strip()]
@@ -216,6 +254,11 @@ def main(argv=None):
         json.dump({"track": os.path.abspath(args.track), "from": args.start, "to": args.end,
                    "words": len(words), "lines": out}, open(args.json_out, "w"), ensure_ascii=False, indent=1)
         print("wrote", args.json_out)
+    if args.words_out:
+        json.dump({"track": os.path.abspath(args.track), "from": args.start, "to": args.end,
+                   "lines": word_timings(lines, words)}, open(args.words_out, "w"),
+                  ensure_ascii=False, indent=1)
+        print("wrote", args.words_out)
     return 0
 
 

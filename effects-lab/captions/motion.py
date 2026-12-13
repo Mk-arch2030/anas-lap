@@ -114,10 +114,10 @@ def scaled(im, s):
     return out, ((w - im.width) // 2, (h - im.height) // 2)
 
 
-def frame_word_pop(base, plates, t):
+def frame_word_pop(base, plates, t, delay=0.0):
     frame = base.copy()
     for k, (im, px, py) in enumerate(plates):
-        local = (t - 0.18 - 0.16 * k) / 0.20
+        local = (t - delay - 0.16 * k) / 0.20
         if local <= 0:
             continue
         p = min(local, 1.0)
@@ -191,7 +191,7 @@ def base_plate(frame_path):
     return base
 
 
-def render_overlay(preset, text, outdir, seconds=SECONDS):
+def render_overlay(preset, text, outdir, seconds=SECONDS, delay=0.0):
     """Transparent frames of the motion, for the pipeline to overlay on a shot."""
     if preset not in PRESETS:
         raise SystemExit("unknown motion %r (choose from %s)" % (preset, ", ".join(PRESETS)))
@@ -200,7 +200,8 @@ def render_overlay(preset, text, outdir, seconds=SECONDS):
     base = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     n = int(round(seconds * FPS))
     for i in range(n):
-        fr = PRESETS[preset](base, plates, i / float(FPS))
+        fn = PRESETS[preset]
+        fr = fn(base, plates, i / float(FPS), delay) if preset == "word-pop" else fn(base, plates, i / float(FPS))
         fr.save(os.path.join(outdir, "%03d.png" % (i + 1)))
     return outdir, n
 

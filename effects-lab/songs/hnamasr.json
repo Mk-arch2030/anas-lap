@@ -1,0 +1,26 @@
+{
+ "slug": "hnamasr",
+ "title": "هنا مصر - محمود العسيلي وبهاء سلطان",
+ "track": "media/audio/hnamasr.mp3",
+ "lyrics": "lyrics/hnamasr.txt",
+ "sections": [
+  {
+   "name": "verse",
+   "start": 8.0,
+   "end": 78.44,
+   "lines": [
+    1,
+    26
+   ]
+  },
+  {
+   "name": "chorus",
+   "start": 92.9,
+   "end": 119.3,
+   "lines": [
+    27,
+    34
+   ]
+  }
+ ]
+}

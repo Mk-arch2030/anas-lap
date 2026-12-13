@@ -1,0 +1,35 @@
+{
+ "name": "la-tbali-pip-demo",
+ "base": "..",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "caption_style": 2,
+ "caption_bottom": 1160,
+ "caption_width": 627,
+ "gradient_top": 933,
+ "sheet_columns": 1,
+ "segment_encode": {"preset": "fast", "crf": 16},
+ "final_encode": {"preset": "medium", "crf": 25, "tune": "stillimage",
+                  "x264_params": "aq-mode=3:aq-strength=1.0:deblock=-1,-1"},
+ "audio": {"path": "media/audio/sultan.mp3", "start": 176.15, "duration": 5.0},
+ "outputs": {"audio": "out/la-tbali-pip-demo.mp4"},
+ "shots": [
+  {
+   "photo": "media/photos5/p3.jpg",
+   "pan": {"win": [720, 1280], "y": 0, "x0": 900, "x1": 600},
+   "frames": 150,
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [
+    {"name": "pip", "photo": "media/photos5/p1.jpg", "corner": "tr", "width": 0.36,
+     "border": "#00E5FF", "border_px": 4, "from": 0.6, "to": 5.0, "entrance": "scale"}
+   ],
+   "caption": "الصورة التانية جوه الأولى",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  }
+ ]
+}

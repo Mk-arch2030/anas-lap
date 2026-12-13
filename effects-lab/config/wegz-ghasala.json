@@ -1,0 +1,359 @@
+{
+ "name": "wegz-ghasala",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "caption_style": 2,
+ "caption_bottom": 1160,
+ "caption_width": 627,
+ "gradient_top": 933,
+ "border": {
+  "top": "#00E5FF",
+  "bottom_right": "#FF002D",
+  "inset": 10,
+  "thickness": 9,
+  "core": 3,
+  "ramp": 90,
+  "anim_frames": 30
+ },
+ "segment_encode": {
+  "preset": "fast",
+  "crf": 18
+ },
+ "final_encode": {
+  "preset": "veryfast",
+  "crf": 24
+ },
+ "audio": {
+  "path": "media/audio/wegz-ghasala.mp3",
+  "start": 13.8,
+  "duration": 60.0
+ },
+ "outputs": {
+  "audio": "out/story-wegz-720.mp4",
+  "silent": "out/story-wegz-720-silent.mp4"
+ },
+ "credit": {
+  "shot": 12,
+  "text": "ويجز - الغسالة"
+ },
+ "shots": [
+  {
+   "photo": "media/photos/p1.jpg",
+   "crop": [
+    1008,
+    1792,
+    96,
+    0
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 140,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [
+    {
+     "name": "flash",
+     "at": 0.1
+    },
+    "sheen",
+    {
+     "name": "border",
+     "anim": true
+    }
+   ],
+   "caption": "بتمشى في الزمن محشي طاقة وعندي أمل"
+  },
+  {
+   "photo": "media/photos/p2.jpg",
+   "crop": [
+    693,
+    1232,
+    410,
+    0
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 139,
+   "move": "out",
+   "noise": 12,
+   "unsharp": 0.8,
+   "grade": "warm",
+   "effects": [
+    "sheen",
+    "border"
+   ],
+   "caption": "عبقري ومثير للجدل راسي رافعها للسما"
+  },
+  {
+   "photo": "media/photos/p3.jpg",
+   "crop": [
+    1008,
+    1792,
+    0,
+    256
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 140,
+   "move": "lr",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "warm_cool",
+   "effects": [
+    "sheen",
+    "border"
+   ],
+   "caption": "بتمشى في الزمن محشي طاقة وعندي أمل"
+  },
+  {
+   "photo": "media/photos/p4.jpg",
+   "crop": [
+    424,
+    754,
+    0,
+    0
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 139,
+   "move": "in",
+   "noise": 16,
+   "unsharp": 1.0,
+   "grade": "mono",
+   "effects": [
+    {
+     "name": "panels",
+     "from": 1.4,
+     "to": 3.0
+    },
+    "sheen",
+    "border"
+   ],
+   "caption": "عبقري ومثير للجدل راسي رافعها للسما"
+  },
+  {
+   "photo": "media/photos/p5.jpg",
+   "crop": [
+    1080,
+    1920,
+    100,
+    0
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 140,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "cool",
+   "effects": [
+    "triptych",
+    "sheen",
+    "border"
+   ],
+   "caption": "بتوديني وتجيبني دارت الغسالة"
+  },
+  {
+   "photo": "media/photos/p6.jpg",
+   "crop": [
+    702,
+    1248,
+    65,
+    0
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 139,
+   "move": "lr",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "mono_soft",
+   "effects": [
+    "sheen",
+    "border"
+   ],
+   "caption": "بتشتشت وأفكاري بتصارعني كالعادة"
+  },
+  {
+   "photo": "media/photos/p1.jpg",
+   "crop": [
+    700,
+    1244,
+    215,
+    0
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 140,
+   "move": "in",
+   "noise": 8,
+   "unsharp": 0.3,
+   "grade": "cool_soft",
+   "effects": [
+    {
+     "name": "flash",
+     "at": 2.1
+    },
+    "sheen",
+    "border"
+   ],
+   "caption": "هنحل وهننفذ أنا جوة الآلة"
+  },
+  {
+   "photo": "media/photos/p2.jpg",
+   "crop": [
+    440,
+    782,
+    536,
+    0
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 139,
+   "move": "out",
+   "noise": 14,
+   "unsharp": 1.0,
+   "grade": "red_hot",
+   "effects": [
+    "sheen",
+    "border"
+   ],
+   "caption": "صاحبي الوحدة قتالة"
+  },
+  {
+   "photo": "media/photos/p3.jpg",
+   "crop": [
+    640,
+    1138,
+    204,
+    281
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 140,
+   "move": "rl",
+   "noise": 8,
+   "unsharp": 0.3,
+   "grade": "teal",
+   "effects": [
+    "sheen",
+    "border"
+   ]
+  },
+  {
+   "photo": "media/photos/p4.jpg",
+   "crop": [
+    300,
+    533,
+    41,
+    89
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 139,
+   "move": "in",
+   "noise": 18,
+   "unsharp": 1.2,
+   "grade": "mono_deep",
+   "effects": [
+    "sheen",
+    "border"
+   ]
+  },
+  {
+   "photo": "media/photos/p5.jpg",
+   "crop": [
+    760,
+    1351,
+    260,
+    68
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 140,
+   "move": "out",
+   "noise": 8,
+   "unsharp": 0.3,
+   "grade": "cool_bright",
+   "effects": [
+    "sheen",
+    "border"
+   ]
+  },
+  {
+   "photo": "media/photos/p6.jpg",
+   "crop": [
+    520,
+    924,
+    239,
+    32
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 139,
+   "move": "rl",
+   "noise": 8,
+   "unsharp": 0.3,
+   "grade": "bright",
+   "effects": [
+    "sheen",
+    "border",
+    {
+     "name": "wash",
+     "at": 3.85
+    }
+   ]
+  },
+  {
+   "photo": "media/photos/p1.jpg",
+   "crop": [
+    1008,
+    1792,
+    200,
+    0
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 126,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "crt",
+   "effects": [
+    "sheen",
+    "border",
+    "crt"
+   ]
+  }
+ ],
+ "base": ".."
+}

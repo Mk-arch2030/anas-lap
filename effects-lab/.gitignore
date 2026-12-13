@@ -1,0 +1,7 @@
+media/photos/*
+media/audio/*
+!media/photos/.gitkeep
+!media/audio/.gitkeep
+out/
+__pycache__/
+*.pyc

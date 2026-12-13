@@ -167,6 +167,7 @@ def build(args):
 
     per = max(1, int(args.per_photo))
     seen = {}
+    kt = align.word_timings(picked, words) if args.karaoke else None
     info = {r["name"]: r for r in library.scan()}
     n_photos = (len(picked) + per - 1) // per
     names = photos_of(args.photos, n_photos)
@@ -200,10 +201,29 @@ def build(args):
             "grade": "none",
             "effects": [],
             "caption": line,
-            "caption_motion": "word-pop",
+            "caption_motion": "karaoke" if args.karaoke else "word-pop",
             "caption_at": 0.0,
             "caption_delay": -0.1,
         }
+        if args.karaoke and kt and i < len(kt):
+            base_t = start + rel[i]
+            words_rel = [{"w": w["w"],
+                          "start": round(max(0.0, w["start"] - base_t), 3),
+                          "end": round(max(0.0, w["end"] - base_t), 3)} for w in kt[i]]
+            # a line the aligner could not place (a repeated chorus) still has to
+            # light up: spread its words over the shot by how long each one is
+            shot_dur = frames / float(FPS)
+            unreliable = (not any(w["start"] > 0 for w in words_rel)
+                          or any(w["start"] >= shot_dur for w in words_rel))
+            if unreliable and frames > 0:
+                weight = [max(1, len(w["w"])) for w in words_rel]
+                tot = float(sum(weight))
+                acc = 0.0
+                for k, w in enumerate(words_rel):
+                    w["start"] = round(shot_dur * acc / tot, 3)
+                    acc += weight[k]
+                    w["end"] = round(shot_dur * acc / tot, 3)
+            shot["karaoke"] = words_rel
         if args.closing and i == len(picked) - 1:
             shot["effects"].append({"name": "closing-frame", "fade": 1.4})
         shots.append(shot)
@@ -248,6 +268,7 @@ def main(argv=None):
     ap.add_argument("--per-photo", type=int, default=2, help="lines per photo (default 2)")
     ap.add_argument("--tail", type=float, default=0.0, help="seconds of music after the last word")
     ap.add_argument("--snap", type=float, default=None, help="round line starts to this grid, e.g. 0.0333")
+    ap.add_argument("--karaoke", action="store_true", help="light each word as it is sung")
     ap.add_argument("--closing", action="store_true", help="warm glow on the last shot")
     ap.add_argument("--name", default=None)
     ap.add_argument("--from-word", type=float, default=None, help="only transcribe from here (seconds)")

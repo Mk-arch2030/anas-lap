@@ -98,7 +98,9 @@ def shot_effects(cfg, spec, index):
     if spec.get("caption"):
         if spec.get("caption_motion"):
             chain.append({"name": "motion_caption", "text": spec["caption"],
-                          "preset": spec["caption_motion"]})
+                          "preset": spec["caption_motion"],
+                          "at": float(spec.get("caption_at", 0.0)),
+                          "delay": float(spec.get("caption_delay", 0.0))})
         else:
             chain.append({"name": "caption", "text": spec["caption"]})
     credit = cfg.get("credit") or {}
@@ -320,13 +322,16 @@ def build(config_path, workdir=None):
     written = []
     if (cfg.get("audio") or {}).get("path"):
         written.append(mux(video_only, cfg, base, True))
-    silent = mux(video_only, cfg, base, False)
-    written.append(silent)
+    # the silent copy is opt-in now: a config without outputs.silent writes only the scored file
+    silent = None
+    if (cfg.get("outputs") or {}).get("silent"):
+        silent = mux(video_only, cfg, base, False)
+        written.append(silent)
 
     extras = []
     export = cfg.get("export") or {}
     if export.get("sheet", True):
-        extras.append(contact_sheet(silent, cfg, base, workdir))
+        extras.append(contact_sheet(silent or written[0], cfg, base, workdir))
     if export.get("srt", True):
         s = subtitles(cfg, base)
         if s:

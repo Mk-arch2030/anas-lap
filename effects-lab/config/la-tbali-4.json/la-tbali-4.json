@@ -1,0 +1,177 @@
+{
+ "name": "la-tbali-4",
+ "base": "..",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "caption_style": 2,
+ "caption_bottom": 1160,
+ "caption_width": 627,
+ "gradient_top": 933,
+ "sheet_columns": 4,
+ "segment_encode": {
+  "preset": "fast",
+  "crf": 16
+ },
+ "final_encode": {
+  "preset": "medium",
+  "crf": 25,
+  "tune": "stillimage",
+  "x264_params": "aq-mode=3:aq-strength=1.0:deblock=-1,-1"
+ },
+ "audio": {
+  "path": "media/audio/sultan.mp3",
+  "start": 128.46,
+  "duration": 45.59
+ },
+ "outputs": {
+  "audio": "out/la-tbali-4-720.mp4",
+  "silent": "out/la-tbali-4-720-silent.mp4"
+ },
+ "shots": [
+  {
+   "photo": "media/photos4/p1.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 187,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "ماتردش ولا تعمل سعر لحد حقود",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos4/p1.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 167,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "عامله كإنه ماهوش متشاف ولا موجود",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos4/p2.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 173,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "وماترميش ودنك لكلام وتركز فيه",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos4/p2.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 167,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "طالع من ناس مالهاش جنبك أي وجود",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos4/p3.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 159,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "المحبوب غالب صدقني ومش مغلوب",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos4/p3.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 169,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "والمعيوب هو اللي بيرمي الناس بالطوب",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos4/p4.jpg",
+   "pan": {
+    "win": [
+     648,
+     1152
+    ],
+    "y": 0,
+    "x0": 0,
+    "x1": 633
+   },
+   "frames": 178,
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "وإنت لا عندك وقت ترد على الخايبين",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos4/p4.jpg",
+   "pan": {
+    "win": [
+     648,
+     1152
+    ],
+    "y": 0,
+    "x0": 633,
+    "x1": 1224
+   },
+   "frames": 168,
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "ولا فاضي عشان تدخل وياهم في حروب",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  }
+ ]
+}

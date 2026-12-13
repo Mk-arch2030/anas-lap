@@ -1,1 +1,206 @@
-
+{
+ "name": "la-tbali-3",
+ "base": "..",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "caption_style": 2,
+ "caption_bottom": 1160,
+ "caption_width": 627,
+ "gradient_top": 933,
+ "border": {
+  "top": "#00E5FF",
+  "bottom_right": "#FF002D"
+ },
+ "segment_encode": {
+  "preset": "fast",
+  "crf": 16
+ },
+ "final_encode": {
+  "preset": "medium",
+  "crf": 25,
+  "tune": "stillimage",
+  "x264_params": "aq-mode=3:aq-strength=1.0:deblock=-1,-1"
+ },
+ "audio": {
+  "path": "media/audio/sultan.mp3",
+  "start": 60.62,
+  "duration": 44.467
+ },
+ "outputs": {
+  "audio": "out/la-tbali-3-720.mp4",
+  "silent": "out/la-tbali-3-720-silent.mp4"
+ },
+ "shots": [
+  {
+   "photo": "media/photos3/p1.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 157,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "لا تبالي دول رخاص لكن إنت غالي",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos3/p1.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 73,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "في حتة ثانية وبرج عالي",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos3/p2.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 120,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "صعب يوصلوا ليك",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos3/p2.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 155,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "فرق شاسع وده اللي حارق موت و واجع",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos3/p3.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 196,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "أي واحد سهمه واقع بالكلام بيرازي فيك",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos3/p3.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 135,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "الله غالب تعمل لمين حساب يا خايب",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos3/p4.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 75,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "ده إنت سبع ودول ثعالب",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos3/p4.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 99,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "استحالة يتقارنوا بيك",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos3/p5.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 153,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "ماتجادلشي وسكتك كملها وامشي",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos3/p5.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 171,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "وبالتفاهة ماتتشغلشي مهما قالوا فيك وفيك",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  }
+ ]
+}

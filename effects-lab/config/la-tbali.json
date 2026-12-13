@@ -1,0 +1,204 @@
+{
+ "name": "la-tbali-story",
+ "base": "..",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "caption_style": 2,
+ "caption_bottom": 1160,
+ "caption_width": 627,
+ "gradient_top": 933,
+ "border": {
+  "top": "#00E5FF",
+  "bottom_right": "#FF002D"
+ },
+ "segment_encode": {
+  "preset": "fast",
+  "crf": 16
+ },
+ "final_encode": {
+  "preset": "medium",
+  "crf": 25,
+  "tune": "stillimage",
+  "x264_params": "aq-mode=3:aq-strength=1.0:deblock=-1,-1"
+ },
+ "audio": {
+  "path": "media/audio/sultan.mp3",
+  "start": 2.05,
+  "duration": 38.133
+ },
+ "outputs": {
+  "audio": "out/la-tbali-720.mp4",
+  "silent": "out/la-tbali-720-silent.mp4"
+ },
+ "shots": [
+  {
+   "photo": "media/photos2/a.jpg",
+   "crop": [
+    963,
+    1712,
+    206,
+    0
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 163,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "إتقل واوعى يخف ميزانك يوم لا تطير",
+   "caption_motion": "word-pop"
+  },
+  {
+   "photo": "media/photos2/b.jpg",
+   "crop": [
+    1179,
+    2096,
+    2,
+    0
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 151,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "وماتنساش إن إنت مقامك فوق وكبير",
+   "caption_motion": "word-pop"
+  },
+  {
+   "photo": "media/photos2/a.jpg",
+   "crop": [
+    963,
+    1712,
+    206,
+    0
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 139,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "وعشان ليك وضعك كلها منك بتغير",
+   "caption_motion": "word-pop"
+  },
+  {
+   "photo": "media/photos2/b.jpg",
+   "crop": [
+    1179,
+    2096,
+    2,
+    0
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 193,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "عمر الصقر ما هزيت هيبته في يوم عصافير",
+   "caption_motion": "word-pop"
+  },
+  {
+   "photo": "media/photos2/a.jpg",
+   "crop": [
+    963,
+    1712,
+    206,
+    0
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 138,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "طول ما إنت بتنجح هتقابل صفر كثير",
+   "caption_motion": "word-pop"
+  },
+  {
+   "photo": "media/photos2/b.jpg",
+   "crop": [
+    1179,
+    2096,
+    2,
+    0
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 131,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "وخلق مريضة بحب النفس وكره الغير",
+   "caption_motion": "word-pop"
+  },
+  {
+   "photo": "media/photos2/a.jpg",
+   "crop": [
+    963,
+    1712,
+    206,
+    0
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 127,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "وناس كارهينك علشان طالع في أسانسير",
+   "caption_motion": "word-pop"
+  },
+  {
+   "photo": "media/photos2/b.jpg",
+   "crop": [
+    1179,
+    2096,
+    2,
+    0
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 102,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "وهما بيجروا وراك ع السلم وبيتشعلقوا ع المواسير",
+   "caption_motion": "word-pop"
+  }
+ ]
+}

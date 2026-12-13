@@ -202,6 +202,11 @@ def mux(video_only, cfg, base, with_audio):
     final = cfg.get("final_encode", {})
     crf = final.get("crf", 24)
     preset = final.get("preset", "veryfast")
+    extra = ""
+    if final.get("tune"):
+        extra += "-tune %s " % final["tune"]
+    if final.get("x264_params"):
+        extra += '-x264-params "%s" ' % final["x264_params"]
     out = out_path(cfg, base, "audio" if with_audio else "silent")
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     if with_audio:
@@ -214,14 +219,14 @@ def mux(video_only, cfg, base, with_audio):
         if audio.get("loudness"):
             af = '-af "loudnorm=I=%s:TP=-1.5:LRA=11" ' % audio["loudness"]
         cmd = ('ffmpeg -hide_banner -v error -y -i "%s" -ss %.3f -i "%s" -map 0:v -map 1:a '
-               '-c:v libx264 -crf %s -preset %s -pix_fmt yuv420p %s-c:a aac -b:a 192k %s'
+               '-c:v libx264 -crf %s -preset %s -pix_fmt yuv420p %s%s-c:a aac -b:a 192k %s'
                '-shortest -movflags +faststart "%s"'
-               % (video_only, start, src, crf, preset, af, tail, out))
+               % (video_only, start, src, crf, preset, extra, af, tail, out))
         run(cmd, "muxing audio")
     else:
         run('ffmpeg -hide_banner -v error -y -i "%s" -c:v libx264 -crf %s -preset %s '
-            '-pix_fmt yuv420p -an -movflags +faststart "%s"'
-            % (video_only, crf, preset, out), "writing the silent copy")
+            '-pix_fmt yuv420p %s-an -movflags +faststart "%s"'
+            % (video_only, crf, preset, extra, out), "writing the silent copy")
     return out
 
 

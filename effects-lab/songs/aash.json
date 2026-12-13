@@ -1,0 +1,44 @@
+{
+ "slug": "aash",
+ "title": "عاش (ابن مصر) - أحمد سعد",
+ "track": "media/audio/aash.mp3",
+ "lyrics": "lyrics/aash.txt",
+ "sections": [
+  {
+   "name": "verse1",
+   "start": 14.82,
+   "end": 48.66,
+   "lines": [
+    1,
+    16
+   ]
+  },
+  {
+   "name": "chorus1",
+   "start": 48.66,
+   "end": 79.0,
+   "lines": [
+    17,
+    28
+   ]
+  },
+  {
+   "name": "verse2",
+   "start": 95.56,
+   "end": 112.66,
+   "lines": [
+    29,
+    32
+   ]
+  },
+  {
+   "name": "chorus2",
+   "start": 114.08,
+   "end": 134.22,
+   "lines": [
+    33,
+    35
+   ]
+  }
+ ]
+}

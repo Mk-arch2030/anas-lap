@@ -1,0 +1,53 @@
+{
+ "slug": "mdhsh",
+ "title": "مذهل مدهش - تامر عاشور ونوران أبو طالب",
+ "track": "media/audio/mdhsh.mp3",
+ "lyrics": "lyrics/mdhsh.txt",
+ "sections": [
+  {
+   "name": "verse1",
+   "start": 7.12,
+   "end": 31.35,
+   "lines": [
+    1,
+    8
+   ]
+  },
+  {
+   "name": "chorus1",
+   "start": 58.74,
+   "end": 66.36,
+   "lines": [
+    9,
+    12
+   ]
+  },
+  {
+   "name": "verse2",
+   "start": 71.36,
+   "end": 101.16,
+   "lines": [
+    22,
+    29
+   ]
+  },
+  {
+   "name": "chorus2",
+   "start": 102.86,
+   "end": 136.7,
+   "lines": [
+    30,
+    40
+   ]
+  },
+  {
+   "name": "outro",
+   "start": 140.18,
+   "end": 157.42,
+   "lines": [
+    41,
+    44
+   ]
+  }
+ ]
+}

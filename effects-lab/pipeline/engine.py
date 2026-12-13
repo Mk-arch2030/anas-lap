@@ -96,7 +96,10 @@ def shot_effects(cfg, spec, index):
     """The ordered effect list for one shot: declared effects plus caption/credit."""
     chain = list(spec.get("effects") or [])
     if spec.get("caption"):
-        if spec.get("caption_motion"):
+        if spec.get("caption_motion") == "karaoke":
+            chain.append({"name": "karaoke_caption", "text": spec["caption"],
+                          "words": spec.get("karaoke") or []})
+        elif spec.get("caption_motion"):
             chain.append({"name": "motion_caption", "text": spec["caption"],
                           "preset": spec["caption_motion"],
                           "at": float(spec.get("caption_at", 0.0)),
@@ -130,7 +133,7 @@ def validate(cfg, base):
             problems.append("%s: photo not found: %s" % (tag, photo))
         if int(s.get("frames", 0)) <= 0:
             problems.append("%s: frames must be positive" % tag)
-        if s.get("caption_motion") and s["caption_motion"] not in ("word-pop", "rise-fade", "keyword-punch"):
+        if s.get("caption_motion") and s["caption_motion"] not in ("word-pop", "rise-fade", "keyword-punch", "karaoke"):
             problems.append("%s: unknown caption_motion %r" % (tag, s["caption_motion"]))
         if s.get("move", "in") not in MOVES:
             problems.append("%s: move must be one of %s" % (tag, ", ".join(MOVES)))

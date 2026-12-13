@@ -24,8 +24,8 @@
  },
  "audio": {
   "path": "media/audio/sultan.mp3",
-  "start": 2.05,
-  "duration": 38.133
+  "start": 12.88,
+  "duration": 47.0
  },
  "outputs": {
   "audio": "out/la-tbali-720.mp4",
@@ -44,14 +44,16 @@
     960,
     1708
    ],
-   "frames": 163,
+   "frames": 150,
    "move": "in",
    "noise": 6,
    "unsharp": 0.0,
    "grade": "none",
    "effects": [],
    "caption": "إتقل واوعى يخف ميزانك يوم لا تطير",
-   "caption_motion": "word-pop"
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
   },
   {
    "photo": "media/photos2/b.jpg",
@@ -65,14 +67,16 @@
     960,
     1708
    ],
-   "frames": 151,
+   "frames": 194,
    "move": "out",
    "noise": 6,
    "unsharp": 0.0,
    "grade": "none",
    "effects": [],
    "caption": "وماتنساش إن إنت مقامك فوق وكبير",
-   "caption_motion": "word-pop"
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
   },
   {
    "photo": "media/photos2/a.jpg",
@@ -86,14 +90,16 @@
     960,
     1708
    ],
-   "frames": 139,
+   "frames": 167,
    "move": "in",
    "noise": 6,
    "unsharp": 0.0,
    "grade": "none",
    "effects": [],
    "caption": "وعشان ليك وضعك كلها منك بتغير",
-   "caption_motion": "word-pop"
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
   },
   {
    "photo": "media/photos2/b.jpg",
@@ -107,14 +113,16 @@
     960,
     1708
    ],
-   "frames": 193,
+   "frames": 179,
    "move": "out",
    "noise": 6,
    "unsharp": 0.0,
    "grade": "none",
    "effects": [],
    "caption": "عمر الصقر ما هزيت هيبته في يوم عصافير",
-   "caption_motion": "word-pop"
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
   },
   {
    "photo": "media/photos2/a.jpg",
@@ -128,14 +136,16 @@
     960,
     1708
    ],
-   "frames": 138,
+   "frames": 167,
    "move": "in",
    "noise": 6,
    "unsharp": 0.0,
    "grade": "none",
    "effects": [],
    "caption": "طول ما إنت بتنجح هتقابل صفر كثير",
-   "caption_motion": "word-pop"
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
   },
   {
    "photo": "media/photos2/b.jpg",
@@ -149,14 +159,16 @@
     960,
     1708
    ],
-   "frames": 131,
+   "frames": 166,
    "move": "out",
    "noise": 6,
    "unsharp": 0.0,
    "grade": "none",
    "effects": [],
    "caption": "وخلق مريضة بحب النفس وكره الغير",
-   "caption_motion": "word-pop"
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
   },
   {
    "photo": "media/photos2/a.jpg",
@@ -170,14 +182,16 @@
     960,
     1708
    ],
-   "frames": 127,
+   "frames": 173,
    "move": "in",
    "noise": 6,
    "unsharp": 0.0,
    "grade": "none",
    "effects": [],
    "caption": "وناس كارهينك علشان طالع في أسانسير",
-   "caption_motion": "word-pop"
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
   },
   {
    "photo": "media/photos2/b.jpg",
@@ -191,14 +205,35 @@
     960,
     1708
    ],
-   "frames": 102,
+   "frames": 122,
    "move": "out",
    "noise": 6,
    "unsharp": 0.0,
    "grade": "none",
    "effects": [],
    "caption": "وهما بيجروا وراك ع السلم وبيتشعلقوا ع المواسير",
-   "caption_motion": "word-pop"
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos2/a.jpg",
+   "crop": [
+    963,
+    1712,
+    206,
+    0
+   ],
+   "prescale": [
+    960,
+    1708
+   ],
+   "frames": 92,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": []
   }
  ]
 }

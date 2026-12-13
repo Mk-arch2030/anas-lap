@@ -26,9 +26,9 @@ def add(s, spec):
     preset = spec.get("preset") or "word-pop"
     d = os.path.join(s.tmp, "%02d-motion-%s" % (s.index + 1, preset))
     if not os.path.exists(os.path.join(d, "001.png")):
-        caption_motion.render_overlay(preset, spec["text"], d)
+        caption_motion.render_overlay(preset, spec["text"], d, delay=float(spec.get("delay", 0.0)))
     caption_effect.gradient(s)
-    at = float(spec.get("at", 0.30))
+    at = float(spec.get("at", 0.0))
     hold = max(s.dur - at, 0.5)
     idx = s.add_input('-framerate %d -i "%s/%%03d.png"' % (s.fps, d))
     s.push("[%d:v]format=rgba,tpad=stop_mode=clone:stop_duration=%.2f,"

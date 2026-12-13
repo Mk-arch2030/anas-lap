@@ -71,15 +71,8 @@ def prescale(s, spec):
     return out
 
 
-def add(s, spec):
-    img = prescale(s, spec)
-    idx = s.add_input('-loop 1 -framerate %d -t %.4f -i "%s"' % (s.fps, s.dur + 0.2, img))
-    if idx != 0:
-        raise RuntimeError("footage must be the first module of a shot")
-    z, xe, ye = move_exprs(spec.get("move", "in"), s.frames)
-    parts = ["[%d:v]setsar=1,zoompan=z='%s':x='%s':y='%s':d=1:s=%dx%d:fps=%d,"
-             "trim=end_frame=%d,setpts=PTS-STARTPTS"
-             % (idx, z, xe, ye, s.W, s.H, s.fps, s.frames)]
+def tail(s, spec, parts):
+    """The look that every shot shares, whatever the camera move was."""
     if float(spec.get("unsharp", 0.0)) > 0:
         parts.append("unsharp=5:5:%s:5:5:0.0" % spec["unsharp"])
     parts.append("noise=alls=%d:allf=t+u" % int(spec.get("noise", 0)))
@@ -92,4 +85,33 @@ def add(s, spec):
         parts.append(g)
     parts.append("scale=%d:%d:flags=lanczos,setsar=1" % (s.W, s.H))
     parts.append("format=rgba")
-    s.push(",".join(parts) + "[vbase]", "vbase")
+    return parts
+
+
+def add(s, spec):
+    pan = spec.get("pan")
+    if pan:
+        # A slide across a still that is wider than 9:16: the window itself moves,
+        # so the frame is a real vertical slice the whole way and nothing is stretched.
+        w, h = [int(v) for v in pan["win"]]
+        y = int(pan.get("y", 0))
+        x0, x1 = int(pan["x0"]), int(pan["x1"])
+        src = s.path(spec["photo"])
+        idx = s.add_input('-loop 1 -framerate %d -t %.4f -i "%s"' % (s.fps, s.dur + 0.2, src))
+        if idx != 0:
+            raise RuntimeError("footage must be the first module of a shot")
+        n = max(s.frames - 1, 1)
+        parts = ["[%d:v]setsar=1,crop=w=%d:h=%d:x=%d+(%d-%d)*n/%d:y=%d,"
+                 "scale=%d:%d:flags=lanczos,trim=end_frame=%d,setpts=PTS-STARTPTS"
+                 % (idx, w, h, x0, x1, x0, n, y, s.W, s.H, s.frames)]
+        s.push(",".join(tail(s, spec, parts)) + "[vbase]", "vbase")
+        return
+    img = prescale(s, spec)
+    idx = s.add_input('-loop 1 -framerate %d -t %.4f -i "%s"' % (s.fps, s.dur + 0.2, img))
+    if idx != 0:
+        raise RuntimeError("footage must be the first module of a shot")
+    z, xe, ye = move_exprs(spec.get("move", "in"), s.frames)
+    parts = ["[%d:v]setsar=1,zoompan=z='%s':x='%s':y='%s':d=1:s=%dx%d:fps=%d,"
+             "trim=end_frame=%d,setpts=PTS-STARTPTS"
+             % (idx, z, xe, ye, s.W, s.H, s.fps, s.frames)]
+    s.push(",".join(tail(s, spec, parts)) + "[vbase]", "vbase")

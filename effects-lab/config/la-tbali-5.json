@@ -1,0 +1,149 @@
+{
+ "name": "la-tbali-5",
+ "base": "..",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "caption_style": 2,
+ "caption_bottom": 1160,
+ "caption_width": 627,
+ "gradient_top": 933,
+ "sheet_columns": 3,
+ "segment_encode": {
+  "preset": "fast",
+  "crf": 16
+ },
+ "final_encode": {
+  "preset": "medium",
+  "crf": 25,
+  "tune": "stillimage",
+  "x264_params": "aq-mode=3:aq-strength=1.0:deblock=-1,-1"
+ },
+ "audio": {
+  "path": "media/audio/sultan.mp3",
+  "start": 176.15,
+  "duration": 45.95
+ },
+ "outputs": {
+  "audio": "out/la-tbali-5-720.mp4"
+ },
+ "shots": [
+  {
+   "photo": "media/photos5/p1.jpg",
+   "prescale": [720, 1280],
+   "frames": 149,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "مين تعبر إرمي ورا ظهرك وكبر",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos5/p1.jpg",
+   "prescale": [720, 1280],
+   "frames": 213,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "وفي نجاحك بس فكر مهما حاولوا يعطلوك",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos5/p2.jpg",
+   "prescale": [720, 1280],
+   "frames": 139,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "دي ناس تأخر عايشة بس عشان تبخر",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos5/p2.jpg",
+   "prescale": [720, 1280],
+   "frames": 185,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "للي ليها بيدفع أكثر كل شغلتهم يأذوك",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos5/p3.jpg",
+   "pan": {"win": [720, 1280], "y": 0, "x0": 1200, "x1": 765},
+   "frames": 157,
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "لف وارجع واوعى تدي ودان وتسمع",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos5/p3.jpg",
+   "pan": {"win": [720, 1280], "y": 0, "x0": 765, "x1": 220},
+   "frames": 197,
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "كلمة من متغاظ بتطلع شغلته يعكنن عليك",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos5/p4.jpg",
+   "pan": {"win": [720, 1280], "y": 0, "x0": 480, "x1": 816},
+   "frames": 145,
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "سد ودنك مهما جابوا كثير في سيرتك",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos5/p4.jpg",
+   "pan": {"win": [720, 1280], "y": 0, "x0": 816, "x1": 1160},
+   "frames": 148,
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "ماتجازفش وتأذي هيبتك للخبيث فتح عينيك",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos5/p4.jpg",
+   "pan": {"win": [720, 1280], "y": 0, "x0": 1160, "x1": 1160},
+   "frames": 46,
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": []
+  }
+ ]
+}

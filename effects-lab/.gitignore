@@ -5,3 +5,6 @@ media/audio/*
 out/
 __pycache__/
 *.pyc
+media/photos-new/*
+media/plates/
+cache/

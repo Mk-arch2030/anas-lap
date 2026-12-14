@@ -29,7 +29,7 @@
  },
  "shots": [
   {
-   "photo": "media/plates/real-01-720-c.jpg",
+   "photo": "media/plates/real-41-720-c.jpg",
    "prescale": [
     720,
     1280
@@ -68,7 +68,7 @@
    ]
   },
   {
-   "photo": "media/plates/real-15-720-c.jpg",
+   "photo": "media/plates/mat-06-720-c.jpg",
    "prescale": [
     720,
     1280
@@ -102,7 +102,7 @@
    ]
   },
   {
-   "photo": "media/plates/real-27-720-c.jpg",
+   "photo": "media/plates/king-20-720-c.jpg",
    "prescale": [
     720,
     1280
@@ -146,7 +146,7 @@
    ]
   },
   {
-   "photo": "media/plates/king-19-720-c.jpg",
+   "photo": "media/plates/real-51-720-c.jpg",
    "prescale": [
     720,
     1280
@@ -185,7 +185,7 @@
    ]
   },
   {
-   "photo": "media/plates/king-20-720-c.jpg",
+   "photo": "media/plates/mat-10-720-c.jpg",
    "prescale": [
     720,
     1280
@@ -224,7 +224,7 @@
    ]
   },
   {
-   "photo": "media/plates/king-21-720-c.jpg",
+   "photo": "media/plates/real-39-720-c.jpg",
    "prescale": [
     720,
     1280
@@ -258,7 +258,7 @@
    ]
   },
   {
-   "photo": "media/plates/king-22-720-c.jpg",
+   "photo": "media/plates/mat-12-720-c.jpg",
    "prescale": [
     720,
     1280

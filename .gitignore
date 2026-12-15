@@ -2,3 +2,4 @@ out/
 contact.png
 photos-new.json
 __pycache__/
+.env

@@ -1,0 +1,511 @@
+{
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "caption_style": 2,
+ "caption_bottom": 1160,
+ "caption_width": 627,
+ "gradient_top": 933,
+ "segment_encode": {
+  "preset": "fast",
+  "crf": 16
+ },
+ "final_encode": {
+  "preset": "medium",
+  "crf": 25,
+  "tune": "stillimage",
+  "x264_params": "aq-mode=3:aq-strength=1.0:deblock=-1,-1"
+ },
+ "name": "mdhsh-short",
+ "base": "../..",
+ "sheet_columns": 4,
+ "audio": {
+  "path": "media/audio/mdhsh.mp3",
+  "start": 102.86,
+  "duration": 33.84
+ },
+ "outputs": {
+  "audio": "out/mdhsh-short-720.mp4"
+ },
+ "shots": [
+  {
+   "photo": "media/plates/2026-11-13-211334-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 80,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "اهي قفلت سد ومغلبتش",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "اهي",
+     "start": 0.0,
+     "end": 0.5
+    },
+    {
+     "w": "قفلت",
+     "start": 0.5,
+     "end": 1.167
+    },
+    {
+     "w": "سد",
+     "start": 1.167,
+     "end": 1.5
+    },
+    {
+     "w": "ومغلبتش",
+     "start": 1.5,
+     "end": 2.667
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/864959346_1599268912233904_3255122277935965044_n-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 79,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "ياما دقت بس مبتعدش",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "ياما",
+     "start": 0.0,
+     "end": 0.702
+    },
+    {
+     "w": "دقت",
+     "start": 0.702,
+     "end": 1.229
+    },
+    {
+     "w": "بس",
+     "start": 1.229,
+     "end": 1.58
+    },
+    {
+     "w": "مبتعدش",
+     "start": 1.58,
+     "end": 2.633
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/IMG-20261024-WA3206-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 100,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "ياما لفت بس أنت متوهتش",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "ياما",
+     "start": 0.0,
+     "end": 0.741
+    },
+    {
+     "w": "لفت",
+     "start": 0.741,
+     "end": 1.296
+    },
+    {
+     "w": "بس",
+     "start": 1.296,
+     "end": 1.667
+    },
+    {
+     "w": "أنت",
+     "start": 1.667,
+     "end": 2.222
+    },
+    {
+     "w": "متوهتش",
+     "start": 2.222,
+     "end": 3.333
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/IMG-20261106-WA1879-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 79,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "أصلك مذهل مبهر مدهش",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "أصلك",
+     "start": 0.0,
+     "end": 0.658
+    },
+    {
+     "w": "مذهل",
+     "start": 0.658,
+     "end": 1.317
+    },
+    {
+     "w": "مبهر",
+     "start": 1.317,
+     "end": 1.975
+    },
+    {
+     "w": "مدهش",
+     "start": 1.975,
+     "end": 2.633
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/IMG-20261109-WA7244-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 120,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "أنا مين زيي أنا مذهل مدهش",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "أنا",
+     "start": 0.0,
+     "end": 0.6
+    },
+    {
+     "w": "مين",
+     "start": 0.6,
+     "end": 1.2
+    },
+    {
+     "w": "زيي",
+     "start": 1.2,
+     "end": 1.8
+    },
+    {
+     "w": "أنا",
+     "start": 1.8,
+     "end": 2.4
+    },
+    {
+     "w": "مذهل",
+     "start": 2.4,
+     "end": 3.2
+    },
+    {
+     "w": "مدهش",
+     "start": 3.2,
+     "end": 4.0
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/IMG-20261117-WA8944-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 99,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "لو هدوا الدنيا أنا متهدش",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "لو",
+     "start": 0.0,
+     "end": 0.33
+    },
+    {
+     "w": "هدوا",
+     "start": 0.33,
+     "end": 0.99
+    },
+    {
+     "w": "الدنيا",
+     "start": 0.99,
+     "end": 1.98
+    },
+    {
+     "w": "أنا",
+     "start": 1.98,
+     "end": 2.475
+    },
+    {
+     "w": "متهدش",
+     "start": 2.475,
+     "end": 3.3
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/Meta_AI_886726525_2261423634582849_2269958014140025375_n_20261103_141753-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 80,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "عشت وشوفت ولسه مخوفتش",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "عشت",
+     "start": 0.0,
+     "end": 0.444
+    },
+    {
+     "w": "وشوفت",
+     "start": 0.444,
+     "end": 1.185
+    },
+    {
+     "w": "ولسه",
+     "start": 1.185,
+     "end": 1.778
+    },
+    {
+     "w": "مخوفتش",
+     "start": 1.778,
+     "end": 2.667
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/Meta_AI_911570412_1671299841302590_3895495872986920734_n_20261120_181310.webp-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 79,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "علشان مذهل مبهر مدهش",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "علشان",
+     "start": 0.0,
+     "end": 0.775
+    },
+    {
+     "w": "مذهل",
+     "start": 0.775,
+     "end": 1.394
+    },
+    {
+     "w": "مبهر",
+     "start": 1.394,
+     "end": 2.014
+    },
+    {
+     "w": "مدهش",
+     "start": 2.014,
+     "end": 2.633
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/Meta_AI_912428408_2144950996382614_8502382483675697938_n_20261123_200338.webp-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 120,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "أنا مين زيي أنا مذهل مدهش",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "أنا",
+     "start": 0.0,
+     "end": 0.6
+    },
+    {
+     "w": "مين",
+     "start": 0.6,
+     "end": 1.2
+    },
+    {
+     "w": "زيي",
+     "start": 1.2,
+     "end": 1.8
+    },
+    {
+     "w": "أنا",
+     "start": 1.8,
+     "end": 2.4
+    },
+    {
+     "w": "مذهل",
+     "start": 2.4,
+     "end": 3.2
+    },
+    {
+     "w": "مدهش",
+     "start": 3.2,
+     "end": 4.0
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/2026-11-13-211334-720-c30.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 29,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "أنا مين زيي أنا مذهل مدهش",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "أنا",
+     "start": 0.0,
+     "end": 0.145
+    },
+    {
+     "w": "مين",
+     "start": 0.145,
+     "end": 0.29
+    },
+    {
+     "w": "زيي",
+     "start": 0.29,
+     "end": 0.435
+    },
+    {
+     "w": "أنا",
+     "start": 0.435,
+     "end": 0.58
+    },
+    {
+     "w": "مذهل",
+     "start": 0.58,
+     "end": 0.773
+    },
+    {
+     "w": "مدهش",
+     "start": 0.773,
+     "end": 0.967
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/864959346_1599268912233904_3255122277935965044_n-720-c30.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 150,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [
+    {
+     "name": "closing-frame",
+     "fade": 1.4
+    }
+   ],
+   "caption": "لو هدوا الدنيا أنا متهدش",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "لو",
+     "start": 0.0,
+     "end": 0.5
+    },
+    {
+     "w": "هدوا",
+     "start": 0.5,
+     "end": 1.5
+    },
+    {
+     "w": "الدنيا",
+     "start": 1.5,
+     "end": 3.0
+    },
+    {
+     "w": "أنا",
+     "start": 3.0,
+     "end": 3.75
+    },
+    {
+     "w": "متهدش",
+     "start": 3.75,
+     "end": 5.0
+    }
+   ]
+  }
+ ]
+}

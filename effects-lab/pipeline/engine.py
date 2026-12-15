@@ -98,7 +98,8 @@ def shot_effects(cfg, spec, index):
     if spec.get("caption"):
         if spec.get("caption_motion") == "karaoke":
             chain.append({"name": "karaoke_caption", "text": spec["caption"],
-                          "words": spec.get("karaoke") or []})
+                          "words": spec.get("karaoke") or [],
+                          "bottom": spec.get("caption_bottom")})
         elif spec.get("caption_motion"):
             chain.append({"name": "motion_caption", "text": spec["caption"],
                           "preset": spec["caption_motion"],

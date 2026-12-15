@@ -1,0 +1,369 @@
+{
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "caption_style": 2,
+ "caption_bottom": 1160,
+ "caption_width": 627,
+ "gradient_top": 933,
+ "segment_encode": {
+  "preset": "fast",
+  "crf": 16
+ },
+ "final_encode": {
+  "preset": "medium",
+  "crf": 25,
+  "tune": "stillimage",
+  "x264_params": "aq-mode=3:aq-strength=1.0:deblock=-1,-1"
+ },
+ "name": "mdhsh-verse1",
+ "base": "../..",
+ "sheet_columns": 4,
+ "audio": {
+  "path": "media/audio/mdhsh.mp3",
+  "start": 7.12,
+  "duration": 27.88
+ },
+ "outputs": {
+  "audio": "out/mdhsh-verse1-720.mp4"
+ },
+ "shots": [
+  {
+   "photo": "media/plates/IMG-20261024-WA3206-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 113,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "مين قال مغلوب مين قال محاولتش",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "مين",
+     "start": 0.02,
+     "end": 1.1
+    },
+    {
+     "w": "قال",
+     "start": 0.56,
+     "end": 0.992
+    },
+    {
+     "w": "مغلوب",
+     "start": 1.1,
+     "end": 2.18
+    },
+    {
+     "w": "مين",
+     "start": 2.18,
+     "end": 2.76
+    },
+    {
+     "w": "قال",
+     "start": 2.47,
+     "end": 2.702
+    },
+    {
+     "w": "محاولتش",
+     "start": 2.76,
+     "end": 3.76
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/2026-11-13-211334-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 147,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "صبرك أيوب ماسك ومسيبتش",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "صبرك",
+     "start": 0.7,
+     "end": 1.4
+    },
+    {
+     "w": "أيوب",
+     "start": 1.4,
+     "end": 2.58
+    },
+    {
+     "w": "ماسك",
+     "start": 3.7,
+     "end": 3.9
+    },
+    {
+     "w": "ومسيبتش",
+     "start": 3.9,
+     "end": 4.92
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/864959346_1599268912233904_3255122277935965044_n-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 126,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "لو حمل الدنيا ثابت ومميلتش",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "لو",
+     "start": 0.0,
+     "end": 0.26
+    },
+    {
+     "w": "حمل",
+     "start": 0.26,
+     "end": 0.66
+    },
+    {
+     "w": "الدنيا",
+     "start": 0.66,
+     "end": 2.0
+    },
+    {
+     "w": "ثابت",
+     "start": 2.0,
+     "end": 2.88
+    },
+    {
+     "w": "ومميلتش",
+     "start": 3.04,
+     "end": 4.2
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/Meta_AI_886726525_2261423634582849_2269958014140025375_n_20261103_141753-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 129,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "قدها وقدود شايل ومشيلتش",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "قدها",
+     "start": 0.0,
+     "end": 0.56
+    },
+    {
+     "w": "وقدود",
+     "start": 0.56,
+     "end": 2.0
+    },
+    {
+     "w": "شايل",
+     "start": 2.0,
+     "end": 2.86
+    },
+    {
+     "w": "ومشيلتش",
+     "start": 3.08,
+     "end": 4.28
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/IMG-20261106-WA1879-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 71,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "اهي قفلت سد ومغلبتش",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "اهي",
+     "start": 0.0,
+     "end": 0.18
+    },
+    {
+     "w": "قفلت",
+     "start": 0.35,
+     "end": 0.63
+    },
+    {
+     "w": "سد",
+     "start": 0.7,
+     "end": 1.5
+    },
+    {
+     "w": "ومغلبتش",
+     "start": 1.5,
+     "end": 2.38
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/Meta_AI_912428408_2144950996382614_8502382483675697938_n_20261123_200338.webp-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 63,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "ياما دقت بس مبتعدش",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "ياما",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "w": "دقت",
+     "start": 0.16,
+     "end": 0.68
+    },
+    {
+     "w": "بس",
+     "start": 0.68,
+     "end": 1.06
+    },
+    {
+     "w": "مبتعدش",
+     "start": 1.28,
+     "end": 2.08
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/2026-11-13-211334-720-c70.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 61,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "ياما لفت بس أنت متوهتش",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "ياما",
+     "start": 0.0,
+     "end": 0.18
+    },
+    {
+     "w": "لفت",
+     "start": 0.18,
+     "end": 0.64
+    },
+    {
+     "w": "بس",
+     "start": 0.64,
+     "end": 1.08
+    },
+    {
+     "w": "أنت",
+     "start": 1.08,
+     "end": 1.36
+    },
+    {
+     "w": "متوهتش",
+     "start": 1.52,
+     "end": 2.06
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/IMG-20261109-WA7244-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 126,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [
+    {
+     "name": "closing-frame",
+     "fade": 1.4
+    }
+   ],
+   "caption": "أصلك مذهل مبهر مدهش",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "أصلك",
+     "start": 0.0,
+     "end": 0.54
+    },
+    {
+     "w": "مذهل",
+     "start": 0.54,
+     "end": 1.06
+    },
+    {
+     "w": "مبهر",
+     "start": 1.06,
+     "end": 1.58
+    },
+    {
+     "w": "مدهش",
+     "start": 1.58,
+     "end": 1.93
+    }
+   ]
+  }
+ ]
+}

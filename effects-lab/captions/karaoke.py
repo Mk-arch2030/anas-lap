@@ -18,7 +18,7 @@ WHITE, CYAN, DARK = motion.WHITE, motion.CYAN, motion.DARK
 DIM = (255, 255, 255, 105)
 
 
-def _plates(text, size=None):
+def _plates(text, size=None, bottom=None):
     """(word, dim image, lit image, x, y) for every word, wrapped and right aligned."""
     probe = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
     words = text.split()
@@ -52,7 +52,7 @@ def _plates(text, size=None):
     out = []
     k = 0
     for li, (line, lw) in enumerate(lines):
-        y_base = BOTTOM - (len(lines) - li) * line_h
+        y_base = (BOTTOM if bottom is None else bottom) - (len(lines) - li) * line_h
         x = (W + lw - 10) / 2.0
         for w, wd in line:
             last = (k == len(words) - 1)
@@ -81,10 +81,10 @@ def _word_image(probe, word, font, colour, last, lit):
     return im
 
 
-def render_line(text, words, outdir, dur, fps=30):
+def render_line(text, words, outdir, dur, fps=30, bottom=None):
     """Write one transparent PNG per frame: words light up on their timestamps."""
     os.makedirs(outdir, exist_ok=True)
-    plates = _plates(text)
+    plates = _plates(text, bottom=bottom)
     starts = [float(w.get("start", 0.0)) for w in words]
     n = max(1, int(round(dur * fps)))
     for i in range(n):

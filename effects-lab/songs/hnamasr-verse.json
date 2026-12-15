@@ -1,0 +1,17 @@
+{
+ "slug": "hnamasr-verse",
+ "title": "هنا مصر - الكوبليه (يا مصر بتعمليها إزاي)",
+ "track": "media/audio/hnamasr.mp3",
+ "lyrics": "lyrics/hnamasr.txt",
+ "sections": [
+  {
+   "name": "verse_trend",
+   "start": 33.4,
+   "end": 58.6,
+   "lines": [
+    8,
+    17
+   ]
+  }
+ ]
+}

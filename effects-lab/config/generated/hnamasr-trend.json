@@ -1,0 +1,388 @@
+{
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "caption_style": 2,
+ "caption_bottom": 1160,
+ "caption_width": 627,
+ "gradient_top": 933,
+ "segment_encode": {
+  "preset": "fast",
+  "crf": 16
+ },
+ "final_encode": {
+  "preset": "medium",
+  "crf": 25,
+  "tune": "stillimage",
+  "x264_params": "aq-mode=3:aq-strength=1.0:deblock=-1,-1"
+ },
+ "name": "hnamasr-trend",
+ "base": "../..",
+ "sheet_columns": 5,
+ "audio": {
+  "path": "media/audio/hnamasr-trend.mp3",
+  "start": 0.0,
+  "duration": 27.38
+ },
+ "outputs": {
+  "audio": "out/hnamasr-trend-720.mp4"
+ },
+ "shots": [
+  {
+   "photo": "media/plates/real-41-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 167,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "يا مصر بتعمليها إزاي",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "يا",
+     "start": 0.0,
+     "end": 0.12
+    },
+    {
+     "w": "مصر",
+     "start": 13.6,
+     "end": 14.14
+    },
+    {
+     "w": "بتعمليها",
+     "start": 16.6,
+     "end": 18.14
+    },
+    {
+     "w": "إزاي",
+     "start": 18.48,
+     "end": 18.8
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/mat-06-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 96,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "هنا مصر وهنا قلبي",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "هنا",
+     "start": 17.38,
+     "end": 17.66
+    },
+    {
+     "w": "مصر",
+     "start": 17.66,
+     "end": 18.14
+    },
+    {
+     "w": "وهنا",
+     "start": 18.14,
+     "end": 18.86
+    },
+    {
+     "w": "قلبي",
+     "start": 18.86,
+     "end": 19.8
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/king-20-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 60,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "هنا روحي بترجعلي",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "هنا",
+     "start": 16.6,
+     "end": 16.9
+    },
+    {
+     "w": "روحي",
+     "start": 16.9,
+     "end": 17.44
+    },
+    {
+     "w": "بترجعلي",
+     "start": 17.44,
+     "end": 18.94
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/real-51-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 87,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "هنا أنا واقف ثابت جامد",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "هنا",
+     "start": 16.94,
+     "end": 17.3
+    },
+    {
+     "w": "أنا",
+     "start": 17.3,
+     "end": 17.56
+    },
+    {
+     "w": "واقف",
+     "start": 17.56,
+     "end": 18.16
+    },
+    {
+     "w": "ثابت",
+     "start": 18.16,
+     "end": 18.76
+    },
+    {
+     "w": "جامد",
+     "start": 18.76,
+     "end": 19.2
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/mat-10-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 69,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "مهما يا دنيا تعاندي",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "مهما",
+     "start": 16.3,
+     "end": 16.3
+    },
+    {
+     "w": "يا",
+     "start": 16.3,
+     "end": 16.3
+    },
+    {
+     "w": "دنيا",
+     "start": 16.3,
+     "end": 16.3
+    },
+    {
+     "w": "تعاندي",
+     "start": 16.3,
+     "end": 16.3
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/real-39-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 69,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "هنا مصر وهنا قلبي",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "هنا",
+     "start": 14.0,
+     "end": 14.0
+    },
+    {
+     "w": "مصر",
+     "start": 14.0,
+     "end": 14.0
+    },
+    {
+     "w": "وهنا",
+     "start": 14.0,
+     "end": 14.0
+    },
+    {
+     "w": "قلبي",
+     "start": 14.0,
+     "end": 14.0
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/mat-12-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 69,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "هنا روحي بترجعلي",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "هنا",
+     "start": 11.7,
+     "end": 11.7
+    },
+    {
+     "w": "روحي",
+     "start": 11.7,
+     "end": 11.7
+    },
+    {
+     "w": "بترجعلي",
+     "start": 11.7,
+     "end": 11.7
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/king-23-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 84,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "هنا أنا واقف ثابت جامد",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "هنا",
+     "start": 9.4,
+     "end": 9.4
+    },
+    {
+     "w": "أنا",
+     "start": 9.4,
+     "end": 9.4
+    },
+    {
+     "w": "واقف",
+     "start": 9.4,
+     "end": 9.4
+    },
+    {
+     "w": "ثابت",
+     "start": 9.4,
+     "end": 9.4
+    },
+    {
+     "w": "جامد",
+     "start": 9.4,
+     "end": 9.4
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/real-27-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 120,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [
+    {
+     "name": "closing-frame",
+     "fade": 1.4
+    }
+   ],
+   "caption": "مهما يا دنيا تعاندي",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "مهما",
+     "start": 6.6,
+     "end": 6.6
+    },
+    {
+     "w": "يا",
+     "start": 6.6,
+     "end": 6.6
+    },
+    {
+     "w": "دنيا",
+     "start": 6.6,
+     "end": 6.6
+    },
+    {
+     "w": "تعاندي",
+     "start": 6.6,
+     "end": 6.6
+    }
+   ]
+  }
+ ]
+}

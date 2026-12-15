@@ -1,0 +1,17 @@
+{
+ "slug": "hnamasr-full",
+ "title": "هنا مصر - الكورس + القفلة",
+ "track": "media/audio/hnamasr.mp3",
+ "lyrics": "lyrics/hnamasr.txt",
+ "sections": [
+  {
+   "name": "chorus_tail",
+   "start": 97.42,
+   "end": 131.0,
+   "lines": [
+    27,
+    38
+   ]
+  }
+ ]
+}

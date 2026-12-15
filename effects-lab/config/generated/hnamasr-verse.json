@@ -1,0 +1,418 @@
+{
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "caption_style": 2,
+ "caption_bottom": 1160,
+ "caption_width": 627,
+ "gradient_top": 933,
+ "segment_encode": {
+  "preset": "fast",
+  "crf": 16
+ },
+ "final_encode": {
+  "preset": "medium",
+  "crf": 25,
+  "tune": "stillimage",
+  "x264_params": "aq-mode=3:aq-strength=1.0:deblock=-1,-1"
+ },
+ "name": "hnamasr-verse",
+ "base": "../..",
+ "sheet_columns": 5,
+ "audio": {
+  "path": "media/audio/hnamasr.mp3",
+  "start": 33.4,
+  "duration": 25.2
+ },
+ "outputs": {
+  "audio": "out/hnamasr-verse-720.mp4"
+ },
+ "shots": [
+  {
+   "photo": "media/plates/real-41-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 83,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "بيتوه في الشوارع اللي",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "بيتوه",
+     "start": 0.0,
+     "end": 1.02
+    },
+    {
+     "w": "في",
+     "start": 1.02,
+     "end": 1.12
+    },
+    {
+     "w": "الشوارع",
+     "start": 1.12,
+     "end": 2.08
+    },
+    {
+     "w": "اللي",
+     "start": 2.08,
+     "end": 2.78
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/mat-06-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 55,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "ماشي فيها نيلك",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "ماشي",
+     "start": 0.0,
+     "end": 0.52
+    },
+    {
+     "w": "فيها",
+     "start": 0.52,
+     "end": 0.98
+    },
+    {
+     "w": "نيلك",
+     "start": 0.98,
+     "end": 1.82
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/king-20-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 89,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "والسؤال اللي ف راسي إزاي",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "والسؤال",
+     "start": 0.0,
+     "end": 0.92
+    },
+    {
+     "w": "اللي",
+     "start": 0.92,
+     "end": 1.36
+    },
+    {
+     "w": "ف",
+     "start": 1.36,
+     "end": 1.6
+    },
+    {
+     "w": "راسي",
+     "start": 1.6,
+     "end": 2.4
+    },
+    {
+     "w": "إزاي",
+     "start": 2.4,
+     "end": 2.96
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/real-51-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 65,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "يا مصر بتعمليها إزاي",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "يا",
+     "start": 0.0,
+     "end": 0.1
+    },
+    {
+     "w": "مصر",
+     "start": 0.1,
+     "end": 0.42
+    },
+    {
+     "w": "بتعمليها",
+     "start": 0.42,
+     "end": 1.54
+    },
+    {
+     "w": "إزاي",
+     "start": 1.54,
+     "end": 2.18
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/mat-10-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 74,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "إزاي وأنا قلبي مش نساي",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "إزاي",
+     "start": 0.0,
+     "end": 0.48
+    },
+    {
+     "w": "وأنا",
+     "start": 0.48,
+     "end": 0.86
+    },
+    {
+     "w": "قلبي",
+     "start": 0.86,
+     "end": 1.2
+    },
+    {
+     "w": "مش",
+     "start": 1.2,
+     "end": 1.7
+    },
+    {
+     "w": "نساي",
+     "start": 1.7,
+     "end": 2.46
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/real-43-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 42,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "والله حيرتيني",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "والله",
+     "start": 0.0,
+     "end": 0.46
+    },
+    {
+     "w": "حيرتيني",
+     "start": 0.46,
+     "end": 1.88
+    }
+   ],
+   "caption_bottom": 1190
+  },
+  {
+   "photo": "media/plates/mat-12-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 60,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "دا إنتي حتة مني",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "دا",
+     "start": 0.48,
+     "end": 0.56
+    },
+    {
+     "w": "إنتي",
+     "start": 0.56,
+     "end": 1.02
+    },
+    {
+     "w": "حتة",
+     "start": 1.02,
+     "end": 1.56
+    },
+    {
+     "w": "مني",
+     "start": 1.56,
+     "end": 2.56
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/king-23-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 93,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "وأنا حتة منك طبق الأصل",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "وأنا",
+     "start": 0.56,
+     "end": 0.9
+    },
+    {
+     "w": "حتة",
+     "start": 0.9,
+     "end": 1.48
+    },
+    {
+     "w": "منك",
+     "start": 1.48,
+     "end": 1.96
+    },
+    {
+     "w": "طبق",
+     "start": 1.96,
+     "end": 2.42
+    },
+    {
+     "w": "الأصل",
+     "start": 2.42,
+     "end": 3.4
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/real-27-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 105,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [],
+   "caption": "وكفاية إني أمي وحبيبتي",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "وكفاية",
+     "start": 0.3,
+     "end": 1.16
+    },
+    {
+     "w": "إني",
+     "start": 1.16,
+     "end": 1.82
+    },
+    {
+     "w": "أمي",
+     "start": 1.82,
+     "end": 2.8
+    },
+    {
+     "w": "وحبيبتي",
+     "start": 2.8,
+     "end": 3.78
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/mat-05-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 90,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "none",
+   "effects": [
+    {
+     "name": "closing-frame",
+     "fade": 1.4
+    }
+   ],
+   "caption": "تبقي مصر",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1,
+   "karaoke": [
+    {
+     "w": "تبقي",
+     "start": 0.28,
+     "end": 0.68
+    },
+    {
+     "w": "مصر",
+     "start": 0.68,
+     "end": 1.36
+    }
+   ]
+  }
+ ]
+}

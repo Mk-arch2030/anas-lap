@@ -27,7 +27,7 @@ def add(s, spec):
     d = os.path.join(s.tmp, "%02d-karaoke" % (s.index + 1))
     if not os.path.exists(os.path.join(d, "001.png")):
         karaoke.render_line(spec["text"], spec.get("words") or [], d,
-                            dur=s.dur, fps=s.fps)
+                            dur=s.dur, fps=s.fps, bottom=spec.get("bottom"))
     caption_effect.gradient(s)
     idx = s.add_input('-framerate %d -i "%s/%%03d.png"' % (s.fps, d))
     s.push("[%d:v]format=rgba,tpad=stop_mode=clone:stop_duration=%.2f,"

@@ -202,7 +202,11 @@ def build(args):
             photo, centre = sorted(info)[i % max(1, len(info))], None
         rec = info.get(photo) or {}
         if rec.get("pan"):
-            src, prescale, move = rec["path"], [960, 1708], ("lr" if i % 2 == 0 else "rl")
+            # a landscape still has to keep its aspect ratio: prescale resizes to
+            # exactly the given box, so a fixed 960x1708 would squash it flat.
+            h = 1708
+            w = int(round(h * rec["width"] / float(rec["height"])))
+            src, prescale, move = rec["path"], [w, h], ("lr" if i % 2 == 0 else "rl")
         else:
             src = os.path.relpath(library.plate(photo, 720, centre), ROOT)
             prescale, move = [720, 1280], ("in" if i % 2 == 0 else "out")

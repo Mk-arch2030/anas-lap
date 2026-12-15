@@ -1,0 +1,17 @@
+{
+ "slug": "hnamasr-trend",
+ "title": "هنا مصر - التريند + الكورس",
+ "track": "media/audio/hnamasr-trend.mp3",
+ "lyrics": "lyrics/hnamasr-trend.txt",
+ "sections": [
+  {
+   "name": "trend_chorus",
+   "start": 0.0,
+   "end": 27.38,
+   "lines": [
+    1,
+    9
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "slug": "hnamasr-ext",
+ "title": "هنا مصر - محمود العسيلي وبهاء سلطان (كورس + قفلة)",
+ "track": "media/audio/hnamasr.mp3",
+ "lyrics": "lyrics/hnamasr-ext.txt",
+ "sections": [
+  {
+   "name": "chorus_out",
+   "start": 97.42,
+   "end": 153.4,
+   "lines": [
+    1,
+    21
+   ]
+  }
+ ]
+}

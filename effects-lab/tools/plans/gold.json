@@ -1,0 +1,41 @@
+{
+ "caption_motion": "keyword-punch",
+ "closing": true,
+ "shots": [
+  {
+   "grade": "mono_deep",
+   "effects": [
+    {
+     "name": "sheen"
+    }
+   ]
+  },
+  {
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "triptych"
+    }
+   ]
+  },
+  {
+   "grade": "cool_bright",
+   "effects": [
+    {
+     "name": "panels"
+    }
+   ]
+  },
+  {
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "sheen"
+    },
+    {
+     "name": "wash"
+    }
+   ]
+  }
+ ]
+}

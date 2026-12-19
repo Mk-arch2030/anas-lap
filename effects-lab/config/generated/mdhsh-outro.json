@@ -1,0 +1,128 @@
+{
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "caption_style": 2,
+ "caption_bottom": 1160,
+ "caption_width": 627,
+ "gradient_top": 933,
+ "segment_encode": {
+  "preset": "fast",
+  "crf": 16
+ },
+ "final_encode": {
+  "preset": "medium",
+  "crf": 25,
+  "tune": "stillimage",
+  "x264_params": "aq-mode=3:aq-strength=1.0:deblock=-1,-1"
+ },
+ "name": "mdhsh-outro",
+ "base": "../..",
+ "sheet_columns": 5,
+ "audio": {
+  "path": "media/audio/mdhsh.mp3",
+  "start": 140.18,
+  "duration": 17.24
+ },
+ "outputs": {
+  "audio": "out/mdhsh-outro-720.mp4"
+ },
+ "shots": [
+  {
+   "photo": "media/plates/me-010-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 65,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "mono_deep",
+   "effects": [
+    {
+     "name": "sheen"
+    }
+   ],
+   "caption": "أنا مين زيي أنا مذهل مدهش",
+   "caption_motion": "keyword-punch",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-024-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 267,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "triptych",
+     "to": 8.7,
+     "from": 0.9
+    }
+   ],
+   "caption": "أنا مين زيي أنا مذهل مدهش",
+   "caption_motion": "keyword-punch",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-027-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 92,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "cool_bright",
+   "effects": [
+    {
+     "name": "panels",
+     "to": 2.867,
+     "from": 0.9
+    }
+   ],
+   "caption": "لو هدوا الدنيا أنا متهدش",
+   "caption_motion": "keyword-punch",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-022-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 93,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "sheen"
+    },
+    {
+     "name": "wash",
+     "at": 2.45
+    },
+    {
+     "name": "closing-frame",
+     "fade": 1.4
+    }
+   ],
+   "caption": "على شان أنا مذهل مدهش",
+   "caption_motion": "keyword-punch",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  }
+ ]
+}

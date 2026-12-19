@@ -1,0 +1,389 @@
+{
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "caption_style": 2,
+ "caption_bottom": 1160,
+ "caption_width": 627,
+ "gradient_top": 933,
+ "segment_encode": {
+  "preset": "fast",
+  "crf": 16
+ },
+ "final_encode": {
+  "preset": "medium",
+  "crf": 25,
+  "tune": "stillimage",
+  "x264_params": "aq-mode=3:aq-strength=1.0:deblock=-1,-1"
+ },
+ "name": "aash-verse1",
+ "base": "../..",
+ "sheet_columns": 5,
+ "audio": {
+  "path": "media/audio/aash.mp3",
+  "start": 14.82,
+  "duration": 33.84
+ },
+ "outputs": {
+  "audio": "out/aash-verse1-720.mp4"
+ },
+ "shots": [
+  {
+   "photo": "media/plates/me-062-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 66,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "flash",
+     "at": 0.06
+    }
+   ],
+   "caption": "عاش يابن الآية",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-017-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 68,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "cool_bright",
+   "effects": [
+    {
+     "name": "sheen"
+    }
+   ],
+   "caption": "عالسكة مسابق رجليه",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-016-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 42,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "panels",
+     "to": 1.6,
+     "from": 0.9
+    }
+   ],
+   "caption": "يتشنكل ويقوم",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-032-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 80,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "cool",
+   "effects": [
+    {
+     "name": "flash",
+     "at": 0.06
+    }
+   ],
+   "caption": "والدنيا ماتقدرش عليه",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-053-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 60,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "warm_cool",
+   "effects": [
+    {
+     "name": "triptych",
+     "to": 1.8,
+     "from": 0.9
+    }
+   ],
+   "caption": "عاش أبو الصحاب",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-063-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 60,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "cool_bright",
+   "effects": [
+    {
+     "name": "sheen"
+    }
+   ],
+   "caption": "مستجدع لو للأغراب",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-033-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 64,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "flash",
+     "at": 0.06
+    }
+   ],
+   "caption": "بتعاند نفسك وبتوصل",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos-me/me-056.jpg",
+   "prescale": [
+    4456,
+    1708
+   ],
+   "frames": 80,
+   "move": "rl",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "cool",
+   "effects": [
+    {
+     "name": "sheen"
+    }
+   ],
+   "caption": "لو سكة ضباب",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-066-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 63,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "panels",
+     "to": 1.9,
+     "from": 0.9
+    }
+   ],
+   "caption": "عايش بالطول والعرض",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-069-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 56,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "cool_soft",
+   "effects": [
+    {
+     "name": "flash",
+     "at": 0.06
+    }
+   ],
+   "caption": "محطوطلك ميت شرط",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-009-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 61,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "triptych",
+     "to": 1.833,
+     "from": 0.9
+    }
+   ],
+   "caption": "وبتصبر كل ما تتعقد",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-047-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 58,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "cool_bright",
+   "effects": [
+    {
+     "name": "wash",
+     "at": 1.283
+    }
+   ],
+   "caption": "وبتضحك على طول الخط",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-018-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 57,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "flash",
+     "at": 0.06
+    }
+   ],
+   "caption": "ماشي وعالكتف هموم",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-007-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 63,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "cool_bright",
+   "effects": [
+    {
+     "name": "sheen"
+    }
+   ],
+   "caption": "وعليك تتقل يوم عن يوم",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-013-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 42,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "panels",
+     "to": 1.6,
+     "from": 0.9
+    }
+   ],
+   "caption": "لا بتتكسر ولا تتأثر",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-054-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 95,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "cool",
+   "effects": [
+    {
+     "name": "flash",
+     "at": 0.06
+    },
+    {
+     "name": "closing-frame",
+     "fade": 1.4
+    }
+   ],
+   "caption": "قالوا عليك لأ مش هتقوم",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  }
+ ]
+}

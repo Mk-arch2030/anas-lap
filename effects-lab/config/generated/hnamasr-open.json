@@ -1,0 +1,192 @@
+{
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "caption_style": 2,
+ "caption_bottom": 1160,
+ "caption_width": 627,
+ "gradient_top": 933,
+ "segment_encode": {
+  "preset": "fast",
+  "crf": 16
+ },
+ "final_encode": {
+  "preset": "medium",
+  "crf": 25,
+  "tune": "stillimage",
+  "x264_params": "aq-mode=3:aq-strength=1.0:deblock=-1,-1"
+ },
+ "name": "hnamasr-open",
+ "base": "../..",
+ "sheet_columns": 5,
+ "audio": {
+  "path": "media/audio/hnamasr.mp3",
+  "start": 8.0,
+  "duration": 25.0
+ },
+ "outputs": {
+  "audio": "out/hnamasr-open-720.mp4"
+ },
+ "shots": [
+  {
+   "photo": "media/plates/me-054-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 80,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "cool",
+   "effects": [
+    {
+     "name": "border",
+     "anim": true,
+     "handover": 1.0
+    }
+   ],
+   "caption": "وأخاف من إيه",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-034-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 92,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "cool_bright",
+   "effects": [
+    {
+     "name": "flash",
+     "at": 0.06
+    }
+   ],
+   "caption": "ما يأسى خلاص كسرت عينيه",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-069-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 129,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "cool",
+   "effects": [
+    {
+     "name": "sheen"
+    }
+   ],
+   "caption": "وعدت شدة ورا شدة ولا اتهديت",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos-me/me-056.jpg",
+   "prescale": [
+    4456,
+    1708
+   ],
+   "frames": 160,
+   "move": "rl",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "cool_soft",
+   "effects": [
+    {
+     "name": "wash",
+     "at": 4.683
+    }
+   ],
+   "caption": "وشاوروا الكل عليا وقالوا صعب يحل",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-029-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 138,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "cool",
+   "effects": [
+    {
+     "name": "flash",
+     "at": 0.06
+    }
+   ],
+   "caption": "وقالوا كتير وأنا بيكي كتير عديت",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-042-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 107,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "cool_bright",
+   "effects": [
+    {
+     "name": "sheen"
+    }
+   ],
+   "caption": "زي كل مرة أجيلك أمشي",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-046-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 44,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "border"
+    },
+    {
+     "name": "wash",
+     "at": 0.817
+    },
+    {
+     "name": "closing-frame",
+     "fade": 1.4
+    }
+   ],
+   "caption": "حبة وأشتكيلك همي",
+   "caption_motion": "word-pop",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  }
+ ]
+}

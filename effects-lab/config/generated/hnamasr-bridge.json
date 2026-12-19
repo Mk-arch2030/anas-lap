@@ -1,0 +1,148 @@
+{
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "caption_style": 2,
+ "caption_bottom": 1160,
+ "caption_width": 627,
+ "gradient_top": 933,
+ "segment_encode": {
+  "preset": "fast",
+  "crf": 16
+ },
+ "final_encode": {
+  "preset": "medium",
+  "crf": 25,
+  "tune": "stillimage",
+  "x264_params": "aq-mode=3:aq-strength=1.0:deblock=-1,-1"
+ },
+ "name": "hnamasr-bridge",
+ "base": "../..",
+ "sheet_columns": 5,
+ "audio": {
+  "path": "media/audio/hnamasr.mp3",
+  "start": 65.46,
+  "duration": 16.04
+ },
+ "outputs": {
+  "audio": "out/hnamasr-bridge-720.mp4"
+ },
+ "shots": [
+  {
+   "photo": "media/plates/me-034-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 113,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "sheen"
+    }
+   ],
+   "caption": "حتى اسمك اللي شايله",
+   "caption_motion": "keyword-punch",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/photos-me/me-056.jpg",
+   "prescale": [
+    4456,
+    1708
+   ],
+   "frames": 77,
+   "move": "rl",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "mono_soft",
+   "effects": [
+    {
+     "name": "panels",
+     "to": 2.367,
+     "from": 0.9
+    }
+   ],
+   "caption": "الدنيا بتعد ف جمايله",
+   "caption_motion": "keyword-punch",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-026-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 126,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "warm_cool",
+   "effects": [
+    {
+     "name": "pip",
+     "photo": "media/photos-me/me-026.jpg",
+     "corner": "tr",
+     "width": 0.32
+    }
+   ],
+   "caption": "آه يا كنز لوحدي طايله بكل فخر",
+   "caption_motion": "keyword-punch",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-029-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 85,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "teal",
+   "effects": [
+    {
+     "name": "flash",
+     "at": 0.06
+    }
+   ],
+   "caption": "أنا هفضل كل مرة أجيلك",
+   "caption_motion": "keyword-punch",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-040-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 80,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "cool_bright",
+   "effects": [
+    {
+     "name": "wash",
+     "at": 2.017
+    },
+    {
+     "name": "closing-frame",
+     "fade": 1.4
+    }
+   ],
+   "caption": "يا مصر بتعمليها إزاي",
+   "caption_motion": "keyword-punch",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  }
+ ]
+}

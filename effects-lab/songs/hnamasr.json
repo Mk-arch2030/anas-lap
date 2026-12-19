@@ -5,6 +5,15 @@
  "lyrics": "lyrics/hnamasr.txt",
  "sections": [
   {
+   "name": "open",
+   "start": 8.0,
+   "end": 33.0,
+   "lines": [
+    1,
+    7
+   ]
+  },
+  {
    "name": "verse",
    "start": 8.0,
    "end": 78.44,
@@ -20,6 +29,15 @@
    "lines": [
     27,
     34
+   ]
+  },
+  {
+   "name": "bridge",
+   "start": 61.0,
+   "end": 78.44,
+   "lines": [
+    22,
+    26
    ]
   }
  ]

@@ -1,0 +1,89 @@
+{
+ "caption_motion": "word-pop",
+ "closing": true,
+ "shots": [
+  {
+   "grade": "teal",
+   "effects": [
+    {
+     "name": "sheen"
+    }
+   ]
+  },
+  {
+   "grade": "cool",
+   "effects": [
+    {
+     "name": "triptych"
+    }
+   ]
+  },
+  {
+   "grade": "teal",
+   "effects": [
+    {
+     "name": "flash"
+    }
+   ]
+  },
+  {
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "panels"
+    }
+   ]
+  },
+  {
+   "grade": "cool",
+   "effects": [
+    {
+     "name": "sheen"
+    }
+   ]
+  },
+  {
+   "grade": "teal",
+   "effects": [
+    {
+     "name": "wash"
+    }
+   ]
+  },
+  {
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "triptych"
+    }
+   ]
+  },
+  {
+   "grade": "cool_soft",
+   "effects": [
+    {
+     "name": "flash"
+    }
+   ]
+  },
+  {
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "panels"
+    }
+   ]
+  },
+  {
+   "grade": "cool_bright",
+   "effects": [
+    {
+     "name": "sheen"
+    },
+    {
+     "name": "wash"
+    }
+   ]
+  }
+ ]
+}

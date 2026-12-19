@@ -1,0 +1,71 @@
+{
+ "caption_motion": "karaoke",
+ "closing": true,
+ "shots": [
+  {
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "sheen"
+    }
+   ]
+  },
+  {
+   "grade": "cool",
+   "effects": [
+    {
+     "name": "pip",
+     "photo": "media/photos-me/me-005.jpg",
+     "corner": "tr",
+     "width": 0.32
+    }
+   ]
+  },
+  {
+   "grade": "warm_cool",
+   "effects": [
+    {
+     "name": "flash"
+    }
+   ]
+  },
+  {
+   "grade": "cool_bright",
+   "effects": [
+    {
+     "name": "pip",
+     "photo": "media/photos-me/me-020.jpg",
+     "corner": "bl",
+     "width": 0.34
+    }
+   ]
+  },
+  {
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "triptych"
+    }
+   ]
+  },
+  {
+   "grade": "cool",
+   "effects": [
+    {
+     "name": "pip",
+     "photo": "media/photos-me/me-063.jpg",
+     "corner": "tr",
+     "width": 0.3
+    }
+   ]
+  },
+  {
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "wash"
+    }
+   ]
+  }
+ ]
+}

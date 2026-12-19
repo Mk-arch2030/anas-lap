@@ -1,0 +1,127 @@
+{
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "caption_style": 2,
+ "caption_bottom": 1160,
+ "caption_width": 627,
+ "gradient_top": 933,
+ "segment_encode": {
+  "preset": "fast",
+  "crf": 16
+ },
+ "final_encode": {
+  "preset": "medium",
+  "crf": 25,
+  "tune": "stillimage",
+  "x264_params": "aq-mode=3:aq-strength=1.0:deblock=-1,-1"
+ },
+ "name": "aash-verse2",
+ "base": "../..",
+ "sheet_columns": 5,
+ "audio": {
+  "path": "media/audio/aash.mp3",
+  "start": 95.56,
+  "duration": 17.1
+ },
+ "outputs": {
+  "audio": "out/aash-verse2-720.mp4"
+ },
+ "shots": [
+  {
+   "photo": "media/plates/me-005-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 139,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "sheen"
+    }
+   ],
+   "caption": "على مين يا صعب دانا كلي قلب قد الحياة",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-018-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 120,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "cool",
+   "effects": [
+    {
+     "name": "pip",
+     "photo": "media/photos-me/me-005.jpg",
+     "corner": "tr",
+     "width": 0.32
+    }
+   ],
+   "caption": "عاش اللي عاشه واللي مجاش رماه وراه",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-011-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 126,
+   "move": "in",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "warm_cool",
+   "effects": [
+    {
+     "name": "flash",
+     "at": 0.06
+    }
+   ],
+   "caption": "عمل العمايل وبطوله شايل كل دا",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  },
+  {
+   "photo": "media/plates/me-032-720-c.jpg",
+   "prescale": [
+    720,
+    1280
+   ],
+   "frames": 128,
+   "move": "out",
+   "noise": 6,
+   "unsharp": 0.0,
+   "grade": "cool_bright",
+   "effects": [
+    {
+     "name": "pip",
+     "photo": "media/photos-me/me-020.jpg",
+     "corner": "bl",
+     "width": 0.34
+    },
+    {
+     "name": "closing-frame",
+     "fade": 1.4
+    }
+   ],
+   "caption": "أنا قلب حي وأنا اللي جاي",
+   "caption_motion": "karaoke",
+   "caption_at": 0.0,
+   "caption_delay": -0.1
+  }
+ ]
+}

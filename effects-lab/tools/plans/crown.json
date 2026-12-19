@@ -1,0 +1,75 @@
+{
+ "caption_motion": "karaoke",
+ "closing": true,
+ "shots": [
+  {
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "border",
+     "anim": true,
+     "handover": 1.0
+    }
+   ]
+  },
+  {
+   "grade": "warm_cool",
+   "effects": [
+    {
+     "name": "flash"
+    }
+   ]
+  },
+  {
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "sheen"
+    }
+   ]
+  },
+  {
+   "grade": "cool",
+   "effects": [
+    {
+     "name": "triptych"
+    }
+   ]
+  },
+  {
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "flash"
+    }
+   ]
+  },
+  {
+   "grade": "cool_bright",
+   "effects": [
+    {
+     "name": "panels"
+    }
+   ]
+  },
+  {
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "sheen"
+    }
+   ]
+  },
+  {
+   "grade": "warm_cool",
+   "effects": [
+    {
+     "name": "border"
+    },
+    {
+     "name": "wash"
+    }
+   ]
+  }
+ ]
+}

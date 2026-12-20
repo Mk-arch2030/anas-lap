@@ -209,6 +209,8 @@ def mux(video_only, cfg, base, with_audio):
     crf = final.get("crf", 24)
     preset = final.get("preset", "veryfast")
     extra = ""
+    if final.get("profile"):
+        extra += "-profile:v %s " % final["profile"]
     if final.get("tune"):
         extra += "-tune %s " % final["tune"]
     if final.get("x264_params"):

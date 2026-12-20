@@ -40,12 +40,12 @@ def grade_filter(grade):
     return GRADES[grade]
 
 
-def move_exprs(move, frames):
+def move_exprs(move, frames, amp=0.08):
     n = max(frames - 1, 1)
     if move == "in":
-        return "1+0.08*in/%d" % n, "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+        return "1+%.4f*in/%d" % (amp, n), "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
     if move == "out":
-        return "1.08-0.08*in/%d" % n, "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+        return "%.4f-%.4f*in/%d" % (1.0 + amp, amp, n), "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
     if move == "lr":
         return "1.10", "(iw-iw/zoom)/2+(in/%d-0.5)*iw*0.06" % n, "ih/2-(ih/zoom/2)"
     if move == "rl":
@@ -110,7 +110,7 @@ def add(s, spec):
     idx = s.add_input('-loop 1 -framerate %d -t %.4f -i "%s"' % (s.fps, s.dur + 0.2, img))
     if idx != 0:
         raise RuntimeError("footage must be the first module of a shot")
-    z, xe, ye = move_exprs(spec.get("move", "in"), s.frames)
+    z, xe, ye = move_exprs(spec.get("move", "in"), s.frames, float(spec.get("zoom", 0.08)))
     parts = ["[%d:v]setsar=1,zoompan=z='%s':x='%s':y='%s':d=1:s=%dx%d:fps=%d,"
              "trim=end_frame=%d,setpts=PTS-STARTPTS"
              % (idx, z, xe, ye, s.W, s.H, s.fps, s.frames)]

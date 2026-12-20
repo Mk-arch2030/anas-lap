@@ -1,0 +1,1257 @@
+{
+ "name": "yban-story",
+ "base": "../..",
+ "width": 720,
+ "height": 900,
+ "fps": 30,
+ "gradient_top": 600,
+ "sheet_columns": 6,
+ "segment_encode": {
+  "preset": "fast",
+  "crf": 16
+ },
+ "final_encode": {
+  "preset": "medium",
+  "crf": 26,
+  "tune": "stillimage",
+  "x264_params": "profile=main:aq-mode=3:aq-strength=1.0:deblock=-1,-1",
+  "profile": "main"
+ },
+ "audio": {
+  "path": "media/audio/yban-cut.mp3",
+  "start": 0.0,
+  "duration": 52.9
+ },
+ "outputs": {
+  "audio": "out/yban-story.mp4"
+ },
+ "shots": [
+  {
+   "photo": "media/plates/yban-01.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 64,
+   "move": "in",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "teal",
+   "effects": [
+    {
+     "name": "fade",
+     "in": 0.15
+    },
+    {
+     "name": "rtl_words",
+     "text": "ده وقته يسمع يظهر ويبان",
+     "keyword": "ويبان",
+     "words": [
+      {
+       "w": "ده",
+       "start": 0.0,
+       "end": 1.4
+      },
+      {
+       "w": "وقته",
+       "start": 1.4,
+       "end": 1.78
+      },
+      {
+       "w": "يسمع",
+       "start": 1.78,
+       "end": 2.36
+      },
+      {
+       "w": "يظهر",
+       "start": 2.36,
+       "end": 5.54
+      },
+      {
+       "w": "ويبان",
+       "start": 5.54,
+       "end": 6.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-02.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 63,
+   "move": "out",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "cool",
+   "effects": [
+    {
+     "name": "rtl_words",
+     "text": "ده وقته يسمع يظهر ويبان",
+     "keyword": "ويبان",
+     "words": [
+      {
+       "w": "ده",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "وقته",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "يسمع",
+       "start": 0.0,
+       "end": 0.22
+      },
+      {
+       "w": "يظهر",
+       "start": 0.22,
+       "end": 3.4
+      },
+      {
+       "w": "ويبان",
+       "start": 3.4,
+       "end": 4.16
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-03.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 62,
+   "move": "in",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "teal",
+   "effects": [
+    {
+     "name": "flash",
+     "at": 1.3
+    },
+    {
+     "name": "rtl_words",
+     "text": "ده وقته يسمع يظهر ويبان",
+     "keyword": "ويبان",
+     "words": [
+      {
+       "w": "ده",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "وقته",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "يسمع",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "يظهر",
+       "start": 0.0,
+       "end": 1.3
+      },
+      {
+       "w": "ويبان",
+       "start": 1.3,
+       "end": 2.06
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-04.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 64,
+   "move": "in",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "cool",
+   "effects": [
+    {
+     "name": "rtl_words",
+     "text": "وسكك تفتح قدامه ويوصل أي مكان",
+     "keyword": "مكان",
+     "words": [
+      {
+       "w": "وسكك",
+       "start": 0.0,
+       "end": 2.74
+      },
+      {
+       "w": "تفتح",
+       "start": 2.74,
+       "end": 3.46
+      },
+      {
+       "w": "قدامه",
+       "start": 3.46,
+       "end": 4.16
+      },
+      {
+       "w": "ويوصل",
+       "start": 4.16,
+       "end": 6.96
+      },
+      {
+       "w": "أي",
+       "start": 6.96,
+       "end": 7.32
+      },
+      {
+       "w": "مكان",
+       "start": 7.32,
+       "end": 7.88
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-05.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 63,
+   "move": "out",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "rtl_words",
+     "text": "وسكك تفتح قدامه ويوصل أي مكان",
+     "keyword": "مكان",
+     "words": [
+      {
+       "w": "وسكك",
+       "start": 0.0,
+       "end": 0.6
+      },
+      {
+       "w": "تفتح",
+       "start": 0.6,
+       "end": 1.32
+      },
+      {
+       "w": "قدامه",
+       "start": 1.32,
+       "end": 2.02
+      },
+      {
+       "w": "ويوصل",
+       "start": 2.02,
+       "end": 4.82
+      },
+      {
+       "w": "أي",
+       "start": 4.82,
+       "end": 5.18
+      },
+      {
+       "w": "مكان",
+       "start": 5.18,
+       "end": 5.74
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-06.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 54,
+   "move": "in",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "rtl_words",
+     "text": "وسكك تفتح قدامه ويوصل أي مكان",
+     "keyword": "مكان",
+     "words": [
+      {
+       "w": "وسكك",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "تفتح",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "قدامه",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "ويوصل",
+       "start": 0.0,
+       "end": 2.72
+      },
+      {
+       "w": "أي",
+       "start": 2.72,
+       "end": 3.08
+      },
+      {
+       "w": "مكان",
+       "start": 3.08,
+       "end": 3.64
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-07.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 55,
+   "move": "out",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "flash",
+     "at": 1.28
+    },
+    {
+     "name": "rtl_words",
+     "text": "وسكك تفتح قدامه ويوصل أي مكان",
+     "keyword": "مكان",
+     "words": [
+      {
+       "w": "وسكك",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "تفتح",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "قدامه",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "ويوصل",
+       "start": 0.0,
+       "end": 0.92
+      },
+      {
+       "w": "أي",
+       "start": 0.92,
+       "end": 1.28
+      },
+      {
+       "w": "مكان",
+       "start": 1.28,
+       "end": 1.84
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-08.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 30,
+   "move": "in",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "cool",
+   "effects": []
+  },
+  {
+   "photo": "media/plates/yban-09.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 65,
+   "move": "in",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "rtl_words",
+     "text": "ويطلع للنور فاضل زقة لقدام",
+     "keyword": "لقدام",
+     "words": [
+      {
+       "w": "ويطلع",
+       "start": 1.4,
+       "end": 2.38
+      },
+      {
+       "w": "للنور",
+       "start": 2.38,
+       "end": 3.12
+      },
+      {
+       "w": "فاضل",
+       "start": 3.12,
+       "end": 5.86
+      },
+      {
+       "w": "زقة",
+       "start": 4.77,
+       "end": 6.09
+      },
+      {
+       "w": "لقدام",
+       "start": 6.42,
+       "end": 7.24
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-10.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 66,
+   "move": "out",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "cool",
+   "effects": [
+    {
+     "name": "rtl_words",
+     "text": "ويطلع للنور فاضل زقة لقدام",
+     "keyword": "لقدام",
+     "words": [
+      {
+       "w": "ويطلع",
+       "start": 0.0,
+       "end": 0.22
+      },
+      {
+       "w": "للنور",
+       "start": 0.22,
+       "end": 0.96
+      },
+      {
+       "w": "فاضل",
+       "start": 0.96,
+       "end": 3.7
+      },
+      {
+       "w": "زقة",
+       "start": 2.61,
+       "end": 3.93
+      },
+      {
+       "w": "لقدام",
+       "start": 4.26,
+       "end": 5.08
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-11.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 86,
+   "move": "in",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "wash",
+     "at": 2.4
+    },
+    {
+     "name": "rtl_words",
+     "text": "ويطلع للنور فاضل زقة لقدام",
+     "keyword": "لقدام",
+     "words": [
+      {
+       "w": "ويطلع",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "للنور",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "فاضل",
+       "start": 0.0,
+       "end": 1.5
+      },
+      {
+       "w": "زقة",
+       "start": 0.41,
+       "end": 1.73
+      },
+      {
+       "w": "لقدام",
+       "start": 2.06,
+       "end": 2.88
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-12.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 70,
+   "move": "in",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "rtl_words",
+     "text": "بكره يحقق أحلامه ويغير اللي كان",
+     "keyword": "أحلامه",
+     "words": [
+      {
+       "w": "بكره",
+       "start": 0.0,
+       "end": 2.54
+      },
+      {
+       "w": "يحقق",
+       "start": 2.54,
+       "end": 3.1
+      },
+      {
+       "w": "أحلامه",
+       "start": 3.1,
+       "end": 3.64
+      },
+      {
+       "w": "ويغير",
+       "start": 5.78,
+       "end": 6.78
+      },
+      {
+       "w": "اللي",
+       "start": 6.78,
+       "end": 7.36
+      },
+      {
+       "w": "كان",
+       "start": 7.36,
+       "end": 7.71
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-13.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 72,
+   "move": "out",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "mono",
+   "effects": [
+    {
+     "name": "rtl_words",
+     "text": "بكره يحقق أحلامه ويغير اللي كان",
+     "keyword": "أحلامه",
+     "words": [
+      {
+       "w": "بكره",
+       "start": 0.0,
+       "end": 0.22
+      },
+      {
+       "w": "يحقق",
+       "start": 0.22,
+       "end": 0.78
+      },
+      {
+       "w": "أحلامه",
+       "start": 0.78,
+       "end": 1.32
+      },
+      {
+       "w": "ويغير",
+       "start": 3.46,
+       "end": 4.46
+      },
+      {
+       "w": "اللي",
+       "start": 4.46,
+       "end": 5.04
+      },
+      {
+       "w": "كان",
+       "start": 5.04,
+       "end": 5.39
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-14.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 42,
+   "move": "in",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "cool_bright",
+   "effects": [
+    {
+     "name": "flash",
+     "at": 0.03
+    },
+    {
+     "name": "rtl_words",
+     "text": "بكره يحقق أحلامه ويغير اللي كان",
+     "keyword": "أحلامه",
+     "words": [
+      {
+       "w": "بكره",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "يحقق",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "أحلامه",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "ويغير",
+       "start": 1.06,
+       "end": 2.06
+      },
+      {
+       "w": "اللي",
+       "start": 2.06,
+       "end": 2.64
+      },
+      {
+       "w": "كان",
+       "start": 2.64,
+       "end": 2.99
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-15.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 72,
+   "move": "in",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "teal",
+   "effects": [
+    {
+     "name": "rtl_words",
+     "text": "بكره يحقق أحلامه ويغير اللي كان",
+     "keyword": "أحلامه",
+     "words": [
+      {
+       "w": "بكره",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "يحقق",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "أحلامه",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "ويغير",
+       "start": 0.0,
+       "end": 0.66
+      },
+      {
+       "w": "اللي",
+       "start": 0.66,
+       "end": 1.24
+      },
+      {
+       "w": "كان",
+       "start": 1.24,
+       "end": 1.59
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-16.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 57,
+   "move": "out",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "warm",
+   "effects": []
+  },
+  {
+   "photo": "media/plates/yban-17.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 66,
+   "move": "in",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "cool",
+   "effects": [
+    {
+     "name": "flash",
+     "at": 0.02
+    },
+    {
+     "name": "rtl_words",
+     "text": "في إيديك يفضل يحاول والدنيا عليه تشاور",
+     "keyword": "إيديك",
+     "words": [
+      {
+       "w": "في",
+       "start": 0.0,
+       "end": 0.35
+      },
+      {
+       "w": "إيديك",
+       "start": 0.35,
+       "end": 1.27
+      },
+      {
+       "w": "يفضل",
+       "start": 1.27,
+       "end": 1.67
+      },
+      {
+       "w": "يحاول",
+       "start": 1.67,
+       "end": 2.39
+      },
+      {
+       "w": "والدنيا",
+       "start": 2.89,
+       "end": 3.33
+      },
+      {
+       "w": "عليه",
+       "start": 3.33,
+       "end": 3.63
+      },
+      {
+       "w": "تشاور",
+       "start": 3.63,
+       "end": 4.51
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-18.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 69,
+   "move": "out",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "cool",
+   "effects": [
+    {
+     "name": "rtl_words",
+     "text": "في إيديك يفضل يحاول والدنيا عليه تشاور",
+     "keyword": "إيديك",
+     "words": [
+      {
+       "w": "في",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "إيديك",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "يفضل",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "يحاول",
+       "start": 0.0,
+       "end": 0.18
+      },
+      {
+       "w": "والدنيا",
+       "start": 0.68,
+       "end": 1.12
+      },
+      {
+       "w": "عليه",
+       "start": 1.12,
+       "end": 1.42
+      },
+      {
+       "w": "تشاور",
+       "start": 1.42,
+       "end": 2.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-19.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 48,
+   "move": "in",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "cool_soft",
+   "effects": [
+    {
+     "name": "rtl_words",
+     "text": "شوف ممكن يعمل إيه شوف ممكن يوصل فين",
+     "keyword": "فين",
+     "words": [
+      {
+       "w": "شوف",
+       "start": 0.0,
+       "end": 0.42
+      },
+      {
+       "w": "ممكن",
+       "start": 0.42,
+       "end": 0.88
+      },
+      {
+       "w": "يعمل",
+       "start": 0.88,
+       "end": 1.48
+      },
+      {
+       "w": "إيه",
+       "start": 1.48,
+       "end": 2.04
+      },
+      {
+       "w": "شوف",
+       "start": 2.04,
+       "end": 2.44
+      },
+      {
+       "w": "ممكن",
+       "start": 2.44,
+       "end": 2.9
+      },
+      {
+       "w": "يوصل",
+       "start": 2.9,
+       "end": 3.36
+      },
+      {
+       "w": "فين",
+       "start": 3.36,
+       "end": 3.71
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-20.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 53,
+   "move": "out",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "sheen"
+    },
+    {
+     "name": "rtl_words",
+     "text": "شوف ممكن يعمل إيه شوف ممكن يوصل فين",
+     "keyword": "فين",
+     "words": [
+      {
+       "w": "شوف",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "ممكن",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "يعمل",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "إيه",
+       "start": 0.0,
+       "end": 0.44
+      },
+      {
+       "w": "شوف",
+       "start": 0.44,
+       "end": 0.84
+      },
+      {
+       "w": "ممكن",
+       "start": 0.84,
+       "end": 1.3
+      },
+      {
+       "w": "يوصل",
+       "start": 1.3,
+       "end": 1.76
+      },
+      {
+       "w": "فين",
+       "start": 1.76,
+       "end": 2.11
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-21.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 76,
+   "move": "in",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "rtl_words",
+     "text": "في إيديك يفضل يحاول الدنيا عليه تشاور شوف",
+     "keyword": "إيديك",
+     "words": [
+      {
+       "w": "في",
+       "start": 0.0,
+       "end": 0.86
+      },
+      {
+       "w": "إيديك",
+       "start": 0.86,
+       "end": 1.44
+      },
+      {
+       "w": "يفضل",
+       "start": 1.44,
+       "end": 1.8
+      },
+      {
+       "w": "يحاول",
+       "start": 1.8,
+       "end": 2.52
+      },
+      {
+       "w": "الدنيا",
+       "start": 3.2,
+       "end": 3.46
+      },
+      {
+       "w": "عليه",
+       "start": 3.46,
+       "end": 3.78
+      },
+      {
+       "w": "تشاور",
+       "start": 3.78,
+       "end": 4.62
+      },
+      {
+       "w": "شوف",
+       "start": 4.62,
+       "end": 5.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-22.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 77,
+   "move": "out",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "rtl_words",
+     "text": "في إيديك يفضل يحاول الدنيا عليه تشاور شوف",
+     "keyword": "إيديك",
+     "words": [
+      {
+       "w": "في",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "إيديك",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "يفضل",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "يحاول",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "الدنيا",
+       "start": 0.66,
+       "end": 0.92
+      },
+      {
+       "w": "عليه",
+       "start": 0.92,
+       "end": 1.24
+      },
+      {
+       "w": "تشاور",
+       "start": 1.24,
+       "end": 2.08
+      },
+      {
+       "w": "شوف",
+       "start": 2.08,
+       "end": 2.56
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-23.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 76,
+   "move": "in",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "rtl_words",
+     "text": "ممكن يعمل إيه شوف ممكن يوصل فين",
+     "keyword": "فين",
+     "words": [
+      {
+       "w": "ممكن",
+       "start": 0.0,
+       "end": 0.4
+      },
+      {
+       "w": "يعمل",
+       "start": 0.4,
+       "end": 0.98
+      },
+      {
+       "w": "إيه",
+       "start": 0.98,
+       "end": 1.6
+      },
+      {
+       "w": "شوف",
+       "start": 1.6,
+       "end": 2.02
+      },
+      {
+       "w": "ممكن",
+       "start": 2.02,
+       "end": 2.44
+      },
+      {
+       "w": "يوصل",
+       "start": 2.44,
+       "end": 2.88
+      },
+      {
+       "w": "فين",
+       "start": 2.88,
+       "end": 5.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-24.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 80,
+   "move": "in",
+   "zoom": 0.03,
+   "noise": 5,
+   "grade": "warm",
+   "effects": [
+    {
+     "name": "closing-frame",
+     "fade": 1.2
+    },
+    {
+     "name": "rtl_words",
+     "text": "ممكن يعمل إيه شوف ممكن يوصل فين",
+     "keyword": "فين",
+     "words": [
+      {
+       "w": "ممكن",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "يعمل",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "إيه",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "شوف",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "ممكن",
+       "start": 0.0,
+       "end": 0.0
+      },
+      {
+       "w": "يوصل",
+       "start": 0.0,
+       "end": 0.34
+      },
+      {
+       "w": "فين",
+       "start": 0.34,
+       "end": 2.66
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "photo": "media/plates/yban-card.jpg",
+   "prescale": [
+    960,
+    1200
+   ],
+   "frames": 55,
+   "move": "in",
+   "zoom": 0.012,
+   "noise": 4,
+   "grade": "none",
+   "effects": [
+    {
+     "name": "fade",
+     "out": 1.1
+    }
+   ]
+  }
+ ]
+}

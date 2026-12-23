@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<title>حافظة الزمن · مختبر أنس</title>
+<meta name="description" content="حافظة الزمن: حجر لكل يوم. الأيام اللي بتعدّي من غير ما تتحفظ بتفضل مطفية، واليوم اللي بتحفظه بيتولّع دهبي.">
+<meta name="theme-color" content="#07090a">
+<style>
+:root{
+  --ink:#07090a; --ink2:#0a0e0d; --case:#0b100f;
+  --gold:#d4af37; --gold2:#f2d27a; --gold-dim:rgba(212,175,55,.22);
+  --cream:#efe6cf; --muted:rgba(239,230,207,.62); --line:rgba(212,175,55,.14);
+  --sys:system-ui,-apple-system,"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background-color:var(--ink);
+  background-image:
+    radial-gradient(760px 460px at 82% -14%, rgba(212,175,55,.11), transparent 72%),
+    radial-gradient(560px 400px at 2% 4%, rgba(212,175,55,.045), transparent 72%);
+  background-repeat:no-repeat;background-attachment:fixed;
+  color:var(--cream);font-family:var(--sys);font-size:16px;line-height:1.7;
+  min-height:100vh;overflow-x:hidden;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom));
+}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.app{max-width:560px;margin:0 auto;padding:0 18px}
+
+/* ---------- الهيدر ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 8px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  border:1px solid rgba(212,175,55,.4);
+  background:linear-gradient(160deg,rgba(212,175,55,.20),rgba(212,175,55,.03));
+  box-shadow:0 0 20px rgba(212,175,55,.14);
+}
+.mark svg{width:20px;height:20px;display:block}
+.brand b{display:block;font-size:16px;font-weight:600;color:var(--gold2);line-height:1.35;letter-spacing:.2px}
+.brand small{display:block;font-size:11.5px;color:var(--muted);line-height:1.4}
+.chip{
+  font-size:11.5px;color:var(--gold);border:1px solid var(--gold-dim);
+  border-radius:999px;padding:5px 12px;white-space:nowrap;opacity:.9;
+}
+
+/* ---------- العدّاد ---------- */
+.hero{padding:18px 0 6px;text-align:center}
+.k{display:block;font-size:11.5px;letter-spacing:2.4px;color:var(--gold);opacity:.85}
+.dayline{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:6px}
+.daynum{
+  font-size:76px;line-height:1;font-weight:600;color:var(--gold2);
+  text-shadow:0 0 46px rgba(212,175,55,.28);letter-spacing:-1px;
+  font-variant-numeric:tabular-nums;
+}
+.dayword{font-size:17px;color:var(--muted)}
+.sub{font-size:13px;color:var(--muted);margin-top:4px}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.stat{
+  border:1px solid var(--gold-dim);border-radius:13px;padding:10px 6px;text-align:center;
+  background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,.006));
+}
+.stat b{display:block;font-size:19px;line-height:1.25;color:var(--cream);font-variant-numeric:tabular-nums}
+.stat.lit b{color:var(--gold2)}
+.stat span{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+
+/* ---------- الحافظة ---------- */
+.case{
+  position:relative;margin-top:20px;padding:14px 13px 16px;border-radius:20px;
+  border:1px solid rgba(212,175,55,.30);
+  background:
+    radial-gradient(130% 90% at 50% -10%, rgba(212,175,55,.09), transparent 62%),
+    linear-gradient(180deg,#0c1110,#080b0a);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.045),
+    inset 0 -24px 48px -28px rgba(0,0,0,.9),
+    0 24px 46px -30px rgba(212,175,55,.35);
+}
+.case::before{
+  content:"";position:absolute;inset:6px;border-radius:15px;
+  border:1px solid rgba(212,175,55,.10);pointer-events:none;
+}
+.case-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px 12px}
+.case-head b{font-size:13px;font-weight:600;color:var(--cream);letter-spacing:.3px}
+.case-head span{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.case-head span em{color:var(--gold2);font-style:normal}
+
+.stones{
+  display:grid;grid-template-columns:repeat(8,1fr);gap:7px;justify-items:center;
+  padding:2px 1px;
+}
+.stone{
+  position:relative;aspect-ratio:1;width:100%;max-width:54px;border-radius:34% 40% 36% 42%;
+  display:grid;place-items:center;padding:0;
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255,255,255,.055), transparent 58%),
+    linear-gradient(155deg,#151b1d,#0a0e0f 72%);
+  border:1px solid rgba(212,175,55,.13);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045), inset 0 -3px 6px rgba(0,0,0,.5);
+  color:rgba(239,230,207,.30);font-size:10.5px;font-variant-numeric:tabular-nums;
+  transition:transform .18s ease, border-color .25s, box-shadow .25s;
+}
+.stone .n{opacity:0;transition:opacity .3s}
+.stone.lit{
+  background:
+    radial-gradient(circle at 34% 26%, #fff6cd 0%, #f0cd6b 32%, #d8ab3c 58%, #8e6d15 100%);
+  border-color:rgba(255,235,170,.55);
+  box-shadow:
+    0 0 16px rgba(224,180,74,.42),
+    0 0 3px rgba(255,240,190,.6),
+    inset 0 -3px 8px rgba(96,68,6,.45),
+    inset 0 2px 3px rgba(255,255,255,.55);
+  color:#241a03;font-weight:700;
+}
+.stone.lit .n{opacity:.85}
+.stone.today{border-color:rgba(212,175,55,.62);box-shadow:0 0 0 1px rgba(212,175,55,.28),inset 0 1px 0 rgba(255,255,255,.05)}
+.stone.today:not(.lit){animation:breathe 3.6s ease-in-out infinite}
+.stone.today:not(.lit) .n{opacity:.55;color:rgba(242,210,122,.75);font-size:11.5px}
+.stone.lit.today{box-shadow:0 0 0 1px rgba(242,210,122,.5),0 0 22px rgba(224,180,74,.5),inset 0 -3px 8px rgba(96,68,6,.4),inset 0 2px 3px rgba(255,255,255,.5)}
+.stone:not(.today){cursor:default}
+.stone.today:active{transform:scale(.93)}
+@keyframes breathe{
+  0%,100%{box-shadow:0 0 0 1px rgba(212,175,55,.22),0 0 0 rgba(212,175,55,0)}
+  50%{box-shadow:0 0 0 1px rgba(212,175,55,.5),0 0 14px rgba(212,175,55,.22)}
+}
+.stone.flash{animation:flash .75s ease-out}
+@keyframes flash{
+  0%{transform:scale(.82);filter:brightness(2.1)}
+  45%{transform:scale(1.08);filter:brightness(1.5)}
+  100%{transform:scale(1);filter:brightness(1)}
+}
+.stone::after{
+  content:"";position:absolute;inset:-4px;border-radius:inherit;pointer-events:none;
+  border:1px solid rgba(242,210,122,0);opacity:0;
+}
+.stone.flash::after{animation:ring .8s ease-out}
+@keyframes ring{
+  0%{opacity:.9;border-color:rgba(242,210,122,.7);inset:-2px}
+  100%{opacity:0;border-color:rgba(242,210,122,0);inset:-16px}
+}
+
+.hint{font-size:12.5px;color:var(--muted);text-align:center;padding:13px 6px 0;line-height:1.7;min-height:2.2em}
+.hint b{color:var(--gold2);font-weight:600}
+
+/* ---------- زر الحفظ ---------- */
+.save{
+  display:block;width:100%;margin-top:14px;padding:15px 18px;border-radius:15px;
+  font-size:15.5px;font-weight:600;letter-spacing:.2px;
+  color:#160f02;border:1px solid rgba(242,210,122,.65);
+  background:linear-gradient(180deg,#f4d783,#d8ab3c 62%,#bf8f28);
+  box-shadow:0 12px 26px -14px rgba(212,175,55,.85), inset 0 1px 0 rgba(255,255,255,.5);
+  transition:transform .16s ease, box-shadow .25s, background .25s, color .25s;
+}
+.save:active{transform:translateY(1px) scale(.995)}
+.save.done{
+  color:var(--gold2);background:linear-gradient(180deg,rgba(212,175,55,.14),rgba(212,175,55,.05));
+  border-color:rgba(212,175,55,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+/* ---------- سطر وفوتر ---------- */
+.line{
+  margin-top:22px;text-align:center;font-size:14px;color:rgba(239,230,207,.72);line-height:1.95;
+  padding:0 6px;
+}
+.line b{color:var(--gold2);font-weight:600}
+.foot{padding:26px 0 6px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.95}
+.foot .dot{color:rgba(212,175,55,.5);padding:0 5px}
+
+@media (min-width:420px){
+  .stones{grid-template-columns:repeat(9,1fr);gap:8px}
+  .daynum{font-size:88px}
+}
+@media (min-width:760px){
+  .app{max-width:640px;padding:0 24px}
+  .stones{grid-template-columns:repeat(12,1fr)}
+  .daynum{font-size:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  .stone.today:not(.lit){animation:none}
+  .stone.flash,.stone.flash::after{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f2d27a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="7.5" width="18" height="12" rx="2.6"/>
+          <path d="M3 11.5h18"/>
+          <path d="M9.4 7.5V6.2A1.7 1.7 0 0 1 11.1 4.5h1.8a1.7 1.7 0 0 1 1.7 1.7v1.3"/>
+          <circle cx="12" cy="15.6" r="1.5" fill="#f2d27a" stroke="none"/>
+        </svg>
+      </span>
+      <div><b>حافظة الزمن</b><small>من مختبر أنس</small></div>
+    </div>
+    <span class="chip" id="chip">—</span>
+  </header>
+
+  <section class="hero">
+    <span class="k">النهاردة</span>
+    <div class="dayline"><span class="daynum" id="dayNum">1</span><span class="dayword">يوم</span></div>
+    <p class="sub" id="sub">من أول ما الحافظة اتفتحت</p>
+
+    <div class="stats">
+      <div class="stat lit"><b id="sLit">0</b><span>حجر مولّع</span></div>
+      <div class="stat"><b id="sDull">1</b><span>حجر مطفي</span></div>
+      <div class="stat"><b id="sStreak">0</b><span>أطول سلسلة</span></div>
+    </div>
+  </section>
+
+  <section class="case" aria-label="حافظة الزمن">
+    <div class="case-head">
+      <b>الحافظة</b>
+      <span id="caseCount">—</span>
+    </div>
+    <div class="stones" id="stones" role="group" aria-label="حجر لكل يوم"></div>
+    <p class="hint" id="hint">دوس على حجر النهاردة عشان يتولّع.</p>
+  </section>
+
+  <button class="save" id="saveBtn" type="button">احفظ النهاردة</button>
+
+  <p class="line">الزمن بيتحفظ لما تقرر تحوّله لحاجة <b>بتتراكم</b>.<br>اليوم اللي بيعدّي من غير ما تحفظه بيفضل حجر مطفي، واللي بتحفظه بيفضل في الحافظة.</p>
+
+  <div class="foot">
+    حافظة الزمن · من مختبر أنس<br>
+    كل حاجة بتتخزن على جهازك انت، والصفحة بتشتغل من غير نت.
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var KEY = 'anas-lap.time-case.v1';
+  var DAY = 86400000;
+
+  /* ---------- تواريخ على منتصف ليل محلي ---------- */
+  function ymd(d){
+    return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+  }
+  function p2(n){ return (n < 10 ? '0' : '') + n; }
+  function stamp(s){
+    var a = String(s || '').split('-');
+    if (a.length !== 3) return null;
+    var y = +a[0], m = +a[1], d = +a[2];
+    if (!y || !m || !d) return null;
+    return Date.UTC(y, m - 1, d);
+  }
+  function fromStamp(t){
+    var d = new Date(t);
+    return ymd({ getFullYear: function(){ return d.getUTCFullYear(); },
+                 getMonth: function(){ return d.getUTCMonth(); },
+                 getDate: function(){ return d.getUTCDate(); } });
+  }
+  function todayStr(){ return ymd(new Date()); }
+
+  /* ---------- التخزين ---------- */
+  var state = null;
+
+  function load(){
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch(e){}
+    var s = null;
+    if (raw) { try { s = JSON.parse(raw); } catch(e){ s = null; } }
+    if (!s || typeof s !== 'object' || !stamp(s.start)) {
+      s = { start: todayStr(), saved: {} };
+    }
+    if (!s.saved || typeof s.saved !== 'object') s.saved = {};
+
+    /* لو ساعة الجهاز رجعت لورا، نبدأ من النهاردة بدل ما الأيام تبقى سالبة */
+    var st = stamp(s.start), td = stamp(todayStr());
+    if (st > td) { s.start = todayStr(); }
+    return s;
+  }
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+  }
+
+  /* ---------- العناصر ---------- */
+  var elStones = document.getElementById('stones');
+  var elDay = document.getElementById('dayNum');
+  var elSub = document.getElementById('sub');
+  var elChip = document.getElementById('chip');
+  var elCaseCount = document.getElementById('caseCount');
+  var elHint = document.getElementById('hint');
+  var elLit = document.getElementById('sLit');
+  var elDull = document.getElementById('sDull');
+  var elStreak = document.getElementById('sStreak');
+  var elBtn = document.getElementById('saveBtn');
+
+  var today = todayStr();
+  var built = false;
+
+  /* ميل بسيط وثابت لكل حجر عشان الحافظة تبقى حجر طبيعي مش شبكة */
+  function tilt(i){
+    var v = Math.sin(i * 12.9898) * 43758.5453;
+    return ((v - Math.floor(v)) * 7 - 3.5).toFixed(2);
+  }
+
+  function streak(startT, days){
+    var best = 0, run = 0;
+    for (var i = 1; i <= days; i++){
+      if (state.saved[fromStamp(startT + (i - 1) * DAY)]) { run++; if (run > best) best = run; }
+      else run = 0;
+    }
+    return best;
+  }
+
+  function build(){
+    var startT = stamp(state.start);
+    var days = Math.round((stamp(today) - startT) / DAY) + 1;
+    if (days < 1) days = 1;
+
+    var frag = document.createDocumentFragment();
+    var lit = 0;
+    for (var i = 1; i <= days; i++){
+      var dstr = fromStamp(startT + (i - 1) * DAY);
+      var on = !!state.saved[dstr];
+      if (on) lit++;
+
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'stone' + (on ? ' lit' : '') + (i === days ? ' today' : '');
+      b.dataset.day = dstr;
+      b.dataset.n = i;
+      b.style.transform = 'rotate(' + tilt(i) + 'deg)';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', 'يوم ' + i + (on ? ' — محفوظ' : ''));
+      if (on || i === days) {
+        var s = document.createElement('span');
+        s.className = 'n';
+        s.textContent = i;
+        b.appendChild(s);
+      }
+      if (i !== days) b.tabIndex = -1;
+      frag.appendChild(b);
+    }
+    elStones.textContent = '';
+    elStones.appendChild(frag);
+
+    var dull = days - lit;
+    elDay.textContent = days;
+    elLit.textContent = lit;
+    elDull.textContent = dull;
+    elStreak.textContent = streak(startT, days);
+    elStones.style.gridTemplateColumns = days < 8 ? 'repeat(' + days + ',1fr)' : '';
+    elCaseCount.innerHTML = days + ' حجر · <em>' + lit + '</em> مولّع';
+    elChip.textContent = 'يوم ' + days;
+    elSub.textContent = days === 1 ? 'أول حجر في الحافظة' : 'من أول ما الحافظة اتفتحت';
+
+    paint();
+    built = true;
+  }
+
+  function paint(){
+    var on = !!state.saved[today];
+    elBtn.classList.toggle('done', on);
+    elBtn.textContent = on ? 'النهاردة محفوظ في الحافظة ✓' : 'احفظ النهاردة';
+    elBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    elHint.innerHTML = on
+      ? 'النهاردة في الحافظة. لو دوست تاني بيرجع حجر مطفي.'
+      : 'دوس على حجر النهاردة عشان يتولّع.';
+  }
+
+  function toggleToday(){
+    var on = !!state.saved[today];
+    if (on) {
+      delete state.saved[today];
+    } else {
+      state.saved[today] = 1;
+    }
+    save();
+
+    var stone = elStones.querySelector('.stone.today');
+    if (stone) {
+      stone.classList.toggle('lit', !on);
+      stone.setAttribute('aria-pressed', !on ? 'true' : 'false');
+      stone.setAttribute('aria-label', 'يوم ' + stone.dataset.n + (!on ? ' — محفوظ' : ''));
+      if (!on) {
+        var n = stone.querySelector('.n');
+        if (!n) {
+          n = document.createElement('span');
+          n.className = 'n';
+          n.textContent = stone.dataset.n;
+          stone.appendChild(n);
+        }
+        stone.classList.remove('flash');
+        void stone.offsetWidth;
+        stone.classList.add('flash');
+      }
+    }
+
+    var startT = stamp(state.start);
+    var days = Math.round((stamp(today) - startT) / DAY) + 1;
+    var lit = 0;
+    for (var i = 1; i <= days; i++){ if (state.saved[fromStamp(startT + (i - 1) * DAY)]) lit++; }
+    elLit.textContent = lit;
+    elDull.textContent = Math.max(0, days - lit);
+    elStreak.textContent = streak(startT, days);
+    elCaseCount.innerHTML = days + ' حجر · <em>' + lit + '</em> مولّع';
+    paint();
+  }
+
+  /* ---------- التشغيل ---------- */
+  state = load();
+  save();          /* أول زيارة: بنثبّت بداية الحافظة */
+  build();
+
+  elBtn.addEventListener('click', toggleToday);
+
+  elStones.addEventListener('click', function(e){
+    var s = e.target.closest ? e.target.closest('.stone') : null;
+    if (!s) return;
+    if (s.dataset.day === today) toggleToday();
+  });
+
+  /* لو الصفحة مفتوحة وعدّى نص الليل، نحدّث حجر النهاردة */
+  setInterval(function(){
+    var t = todayStr();
+    if (t !== today) { today = t; state = load(); save(); build(); }
+  }, 60000);
+})();
+</script>
+</body>
+</html>

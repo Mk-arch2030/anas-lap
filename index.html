@@ -142,6 +142,12 @@ h1{
 .m-cal i{position:absolute;bottom:11px;width:6px;height:6px;border-radius:2px;background:var(--gold2);opacity:.9}
 .m-cal i:first-child{right:9px}
 .m-cal i:last-child{left:9px}
+.m-case{width:46px;height:36px;border:1px solid rgba(242,210,122,.5);border-radius:9px;position:relative;
+  background:linear-gradient(180deg,rgba(212,175,55,.28),rgba(212,175,55,.03) 64%)}
+.m-case::before{content:"";position:absolute;left:6px;right:6px;top:11px;height:1px;background:rgba(242,210,122,.4)}
+.m-case i{position:absolute;left:0;right:0;bottom:8px;margin:auto;width:7px;height:7px;border-radius:50%;
+  background:radial-gradient(circle at 36% 30%,#fff3c2,#e0b44a 60%,#7a5a12);
+  box-shadow:0 0 12px rgba(224,180,74,.6)}
 .m-note{width:40px;height:47px;border:1px solid rgba(242,210,122,.5);border-radius:5px 11px 11px 5px;position:relative;background:linear-gradient(180deg,rgba(242,210,122,.10),transparent)}
 .m-note::before{content:"";position:absolute;top:0;bottom:0;right:7px;width:1px;background:rgba(242,210,122,.32)}
 .m-note i{position:absolute;right:14px;height:1px;border-radius:1px;background:rgba(242,210,122,.55)}
@@ -213,7 +219,7 @@ footer a{color:var(--gold);border-bottom:1px solid rgba(212,175,55,.35)}
     <div class="sec-head">
       <h2>التجارب</h2>
       <span class="rule"></span>
-      <span class="count">٥ تجارب</span>
+      <span class="count">٦ تجارب</span>
     </div>
     <div class="grid">
 
@@ -264,6 +270,16 @@ footer a{color:var(--gold);border-bottom:1px solid rgba(212,175,55,.35)}
           <h3>ميعاد</h3>
         </span>
         <span class="card-desc">تطبيق تواريخ بالعربي بيشتغل من غير نت: بصمة اليوم بالهجري، عدّاد مواعيدك، الفرق بين تاريخين، وجمع وطرح الأيام والشهور.</span>
+        <span class="cta">افتح</span>
+      </a>
+
+      <a class="card" href="time-case.html">
+        <span class="motif" aria-hidden="true"><span class="m-case"><i></i></span></span>
+        <span class="card-body">
+          <span class="card-k">حافظة ٠٦</span>
+          <h3>حافظة الزمن</h3>
+        </span>
+        <span class="card-desc">حجر لكل يوم: اللي بيعدّي من غير ما تحفظه بيفضل مطفي، واللي بتدوس عليه بيتولّع دهبي. عدّاد فوق يقولك إنت في يوم كام.</span>
         <span class="cta">افتح</span>
       </a>
 

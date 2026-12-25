@@ -182,6 +182,7 @@ button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:
 .sh-count.full{color:#e0896b}
 .sh-input.at-max{border-color:rgba(224,137,107,.55)}
 .sh-input[data-multi]{display:block;resize:none;overflow-y:hidden;line-height:1.65;min-height:calc(2 * 1.65em + 26px)}
+.sheet{max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);overflow-y:auto;overscroll-behavior:contain}
 .sh-row{display:flex;gap:8px;margin-top:12px}
 .sh-save{
   flex:1;padding:13px;border-radius:13px;font-size:14.5px;font-weight:600;color:#160f02;
@@ -563,11 +564,12 @@ body.sheet-on{overflow:hidden}
     var rec = state.days[dstr] || {};
     shName.value = rec.name || '';
     shEvent.value = rec.event || '';
-    refreshCounts();
     shLight.hidden = dstr !== today;
     shLight.textContent = state.saved[today] ? 'طفّي حجر النهاردة' : 'ولّع حجر النهاردة';
     wrap.hidden = false;
     document.body.classList.add('sheet-on');
+    /* العدّاد والارتفاع بعد ما النافذة تبان، عشان القياس يبقى صح */
+    refreshCounts();
     setTimeout(function(){ try { shName.focus(); } catch(e){} }, 80);
   }
   function closeSheet(){

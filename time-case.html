@@ -175,6 +175,13 @@ button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:
 }
 .sh-input::placeholder{color:rgba(239,230,207,.32)}
 .sh-input:focus{border-color:rgba(212,175,55,.62);box-shadow:0 0 0 3px rgba(212,175,55,.12)}
+.sh-labrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:16px 0 6px}
+.sh-labrow .sh-label{margin:0}
+.sh-count{font-size:11px;color:var(--muted);letter-spacing:.3px;font-variant-numeric:tabular-nums;transition:color .2s}
+.sh-count.near{color:var(--gold)}
+.sh-count.full{color:#e0896b}
+.sh-input.at-max{border-color:rgba(224,137,107,.55)}
+.sh-input[data-multi]{display:block;resize:none;overflow-y:hidden;line-height:1.65;min-height:calc(2 * 1.65em + 26px)}
 .sh-row{display:flex;gap:8px;margin-top:12px}
 .sh-save{
   flex:1;padding:13px;border-radius:13px;font-size:14.5px;font-weight:600;color:#160f02;
@@ -289,12 +296,18 @@ body.sheet-on{overflow:hidden}
       <b id="shTitle">يوم 1</b>
       <span id="shDate">—</span>
     </div>
-    <label class="sh-label" for="shName">اسم اليوم</label>
+    <div class="sh-labrow">
+      <label class="sh-label" for="shName">اسم اليوم</label>
+      <span class="sh-count" id="cntName">0/40</span>
+    </div>
     <input class="sh-input" id="shName" type="text" maxlength="40" autocomplete="off"
-           placeholder="زي: يوم الزمن، يوم الجواهر">
-    <label class="sh-label" for="shEvent">أهم حدث فيه</label>
-    <input class="sh-input" id="shEvent" type="text" maxlength="90" autocomplete="off"
-           placeholder="سطر واحد عن أهم حاجة حصلت">
+           aria-describedby="cntName" placeholder="زي: يوم الزمن، يوم الجواهر">
+    <div class="sh-labrow">
+      <label class="sh-label" for="shEvent">أهم حدث فيه</label>
+      <span class="sh-count" id="cntEvent">0/160</span>
+    </div>
+    <textarea class="sh-input" id="shEvent" rows="2" maxlength="160" data-multi
+              aria-describedby="cntEvent" placeholder="سطر أو سطرين عن أهم حاجة حصلت"></textarea>
     <div class="sh-row">
       <button class="sh-save" id="shSave" type="button">احفظ اليوم</button>
       <button class="sh-close" id="shClose" type="button">إغلاق</button>
@@ -310,6 +323,21 @@ body.sheet-on{overflow:hidden}
 
   var KEY = 'anas-lap.time-case.v1';
   var DAY = 86400000;
+  var NAME_MAX = 40, EVENT_MAX = 160;
+
+  /* ---------- تنضيف النص ---------- */
+  function normName(v){
+    return String(v || '').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
+  }
+  function normEvent(v){
+    var lines = String(v || '').replace(/\r\n?/g, '\n').split('\n');
+    var out = [];
+    for (var i = 0; i < lines.length; i++){
+      var t = lines[i].replace(/[ \t\u00a0]+/g, ' ').trim();
+      if (t) out.push(t);
+    }
+    return out.join('\n').slice(0, EVENT_MAX).replace(/\s+$/, '');
+  }
 
   /* ---------- تواريخ على منتصف ليل محلي ---------- */
   function ymd(d){
@@ -490,6 +518,8 @@ body.sheet-on{overflow:hidden}
   var shDate = document.getElementById('shDate');
   var shName = document.getElementById('shName');
   var shEvent = document.getElementById('shEvent');
+  var cntName = document.getElementById('cntName');
+  var cntEvent = document.getElementById('cntEvent');
   var shSave = document.getElementById('shSave');
   var shClose = document.getElementById('shClose');
   var shLight = document.getElementById('shLight');
@@ -498,6 +528,30 @@ body.sheet-on{overflow:hidden}
   function fmtDate(dstr){
     var d = new Date(stamp(dstr));
     return d.getUTCDate() + ' ' + GM[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  }
+
+  /* ---------- عدّاد الحروف ---------- */
+  function paintCount(el, box, max){
+    var len = el.value.length;
+    box.textContent = len + '/' + max;
+    box.classList.toggle('near', len >= Math.ceil(max * 0.8) && len < max);
+    box.classList.toggle('full', len >= max);
+    el.classList.toggle('at-max', len >= max);
+  }
+  function growEvent(){
+    var cs = getComputedStyle(shEvent);
+    var lh = parseFloat(cs.lineHeight) || 24;
+    var pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    var max = lh * 4 + pad;
+    shEvent.style.height = 'auto';
+    var h = Math.min(shEvent.scrollHeight, max);
+    shEvent.style.height = h + 'px';
+    shEvent.style.overflowY = shEvent.scrollHeight > max + 1 ? 'auto' : 'hidden';
+  }
+  function refreshCounts(){
+    paintCount(shName, cntName, NAME_MAX);
+    paintCount(shEvent, cntEvent, EVENT_MAX);
+    growEvent();
   }
   function dayIndex(dstr){
     return Math.round((stamp(dstr) - stamp(state.start)) / DAY) + 1;
@@ -509,6 +563,7 @@ body.sheet-on{overflow:hidden}
     var rec = state.days[dstr] || {};
     shName.value = rec.name || '';
     shEvent.value = rec.event || '';
+    refreshCounts();
     shLight.hidden = dstr !== today;
     shLight.textContent = state.saved[today] ? 'طفّي حجر النهاردة' : 'ولّع حجر النهاردة';
     wrap.hidden = false;
@@ -523,8 +578,8 @@ body.sheet-on{overflow:hidden}
   function saveDay(){
     if (!shDay) return;
     var d = shDay;
-    var nm = shName.value.replace(/\s+/g, ' ').trim().slice(0, 40);
-    var ev = shEvent.value.replace(/\s+/g, ' ').trim().slice(0, 90);
+    var nm = normName(shName.value);
+    var ev = normEvent(shEvent.value);
     if (nm || ev) state.days[d] = { name: nm, event: ev };
     else delete state.days[d];
     save();
@@ -545,8 +600,10 @@ body.sheet-on{overflow:hidden}
     if (e.key === 'Enter') { e.preventDefault(); shEvent.focus(); }
   });
   shEvent.addEventListener('keydown', function(e){
-    if (e.key === 'Enter') { e.preventDefault(); saveDay(); }
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); saveDay(); }
   });
+  shName.addEventListener('input', function(){ paintCount(shName, cntName, NAME_MAX); });
+  shEvent.addEventListener('input', function(){ paintCount(shEvent, cntEvent, EVENT_MAX); growEvent(); });
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && !wrap.hidden) closeSheet();
   });

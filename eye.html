@@ -137,6 +137,13 @@ h1{
 .slow{display:inline-block;margin-top:4px;font-size:10px;color:rgba(212,175,55,.6)}
 .go{color:var(--gold);opacity:0;transform:translateX(6px);transition:.3s ease;flex:none;font-size:14px}
 .card:hover .go,.card:focus-visible .go{opacity:.9;transform:translateX(0)}
+.card.me{border-color:rgba(212,175,55,.3);background:linear-gradient(150deg,rgba(30,26,12,.88),rgba(9,13,11,.95))}
+.card.me .ico{color:var(--gold2)}
+.card.me:hover,.card.me:focus-visible{border-color:rgba(212,175,55,.56)}
+/* a card that ends up alone in the last row sits centred, not stranded at one side */
+@media (min-width:1081px){
+  .gate .card:last-child:nth-child(3n+1){grid-column:2}
+}
 
 /* ── the seal, kept as a quiet mark ─────────────────── */
 .fseal{width:48px;height:48px;flex:none;opacity:.85;filter:drop-shadow(0 0 12px rgba(212,175,55,.18))}
@@ -240,7 +247,7 @@ footer{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:
   .row{display:grid;grid-template-columns:20px 1fr;gap:3px 11px;align-items:center}
   .row i{grid-column:2;font-size:9.5px}
 }
-@media (max-height:850px) and (min-width:641px){
+@media (max-height:940px) and (min-width:641px){
   body{padding-top:12px;padding-bottom:12px}
   main{gap:13px}
   .seal{width:110px;height:110px}
@@ -362,6 +369,12 @@ footer{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9"/><circle cx="12" cy="12" r="8.2" opacity=".45"/></svg></span>
       <span class="txt"><span class="name">المصنع</span><span class="desc">المشاريع، المنتجات، الفريق، والرحلة</span></span>
       <span class="go">↖</span>
+    </a>
+
+    <a class="card me" href="accounts.html">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.3" r="3.5"/><path d="M5.2 19.7c.6-3.4 3.4-5.4 6.8-5.4s6.2 2 6.8 5.4"/></svg></span>
+      <span class="txt"><span class="name">الأصل</span><span class="desc">حساباتي — عمل</span></span>
+      <span class="go">←</span>
     </a>
 
     <a class="card" href="https://mk-arch2030.github.io/RobY_BoT_FactorY-NE/#vault" target="_blank" rel="noopener">

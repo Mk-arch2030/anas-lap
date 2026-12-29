@@ -29,7 +29,7 @@ body{
     radial-gradient(700px 420px at 6% 104%, rgba(23,86,64,.15), transparent 60%),
     var(--ink);
   color:var(--cream);font-family:var(--ui);
-  display:flex;align-items:center;justify-content:center;
+  display:flex;align-items:safe center;justify-content:center;
   padding:24px 22px 20px;position:relative;overflow-x:hidden;
 }
 body::before{
@@ -112,11 +112,11 @@ h1{
 .gate{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-6px}
 .card{
   position:relative;display:flex;align-items:center;gap:14px;
-  padding:15px 16px;border-radius:14px;text-decoration:none;color:inherit;
+  padding:17px 18px;border-radius:14px;text-decoration:none;color:inherit;
   background:linear-gradient(150deg,rgba(19,32,27,.9),rgba(9,13,11,.94));
   border:1px solid var(--line);
   transition:border-color .3s ease,transform .3s ease,box-shadow .3s ease,background .3s ease;
-  min-height:88px;
+  min-height:94px;
 }
 .card::after{
   content:"";position:absolute;inset-inline-start:0;inset-block:20%;width:2px;border-radius:2px;
@@ -129,11 +129,11 @@ h1{
   outline:none;
 }
 .card:hover::after,.card:focus-visible::after{opacity:.9}
-.ico{width:33px;height:33px;flex:none;color:var(--gold);opacity:.92}
+.ico{width:36px;height:36px;flex:none;color:var(--gold);opacity:.92}
 .ico svg{width:100%;height:100%;display:block}
 .txt{min-width:0;flex:1}
-.name{display:block;font-size:16px;font-weight:600;color:#f7efd9}
-.desc{display:block;margin-top:3px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.name{display:block;font-size:17px;font-weight:600;color:#f7efd9}
+.desc{display:block;margin-top:3px;font-size:13.5px;line-height:1.55;color:var(--muted)}
 .slow{display:inline-block;margin-top:4px;font-size:10px;color:rgba(212,175,55,.6)}
 .go{color:var(--gold);opacity:0;transform:translateX(6px);transition:.3s ease;flex:none;font-size:14px}
 .card:hover .go,.card:focus-visible .go{opacity:.9;transform:translateX(0)}
@@ -143,6 +143,10 @@ h1{
 /* a card that ends up alone in the last row sits centred, not stranded at one side */
 @media (min-width:1081px){
   .gate .card:last-child:nth-child(3n+1){grid-column:2}
+  .gate > .card{min-height:100px;padding:19px 20px}
+  .gate > .card .ico{width:39px;height:39px}
+  .gate > .card .name{font-size:19px}
+  .gate > .card .desc{font-size:14.5px}
 }
 
 /* ── the seal, kept as a quiet mark ─────────────────── */
@@ -235,10 +239,10 @@ footer{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:
   .seal{width:104px;height:104px}
   .sealcap{font-size:7.5px}
   .gate{grid-template-columns:1fr;gap:9px;margin-top:0}
-  .card{min-height:0;padding:12px 13px;gap:12px}
-  .ico{width:29px;height:29px}
-  .name{font-size:15px}
-  .desc{font-size:12px}
+  .card{min-height:0;padding:14px 15px;gap:12px}
+  .ico{width:32px;height:32px}
+  .name{font-size:16px}
+  .desc{font-size:13px}
   .wisdom::before,.wisdom::after{margin:0 8px}
   .fseal{width:42px;height:42px}
   .constitution{font-size:9px;gap:5px 9px}
@@ -251,7 +255,7 @@ footer{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:
   body{padding-top:12px;padding-bottom:12px}
   main{gap:13px}
   .seal{width:110px;height:110px}
-  .card{min-height:78px;padding:9px 14px}
+  .card{min-height:84px;padding:11px 16px}
   .wisdom{font-size:16px}
   .time{font-size:58px}
   .clock{gap:3px}
@@ -261,19 +265,25 @@ footer{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:
   main{gap:10px}
   .seal{width:92px;height:92px}
   .sealcap{display:none}
-  .card{min-height:70px;padding:7px 13px}
+  .card{min-height:76px;padding:9px 15px}
   .time{font-size:50px}
   .wisdom{font-size:15px}
   .glabel{display:none}
   .ecg,.ecg svg{height:26px}
 }
+@media (max-height:940px) and (min-width:1081px){
+  .gate > .card{min-height:90px;padding:13px 18px}
+}
+@media (max-height:745px) and (min-width:1081px){
+  .gate > .card{min-height:82px;padding:11px 17px}
+}
 @media (min-width:1600px){
+  .gate > .card{min-height:106px;padding:21px 22px}
   :root{--max:1260px}
   h1{font-size:46px}
   .time{font-size:78px}
-  .card{min-height:96px;padding:17px 18px}
-  .name{font-size:17px}
-  .desc{font-size:13px}
+  .gate > .card .name{font-size:20px}
+  .gate > .card .desc{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}

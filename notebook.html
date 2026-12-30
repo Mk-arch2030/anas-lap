@@ -1091,8 +1091,12 @@ ENTRIES.forEach((e, i) => {
   host.appendChild(sec);
 });
 
+const count = ENTRIES.length;
+const countArabic = String(count).replace(/[0-9]/g, digit => AR[Number(digit)]);
 document.getElementById("count").textContent =
-  ENTRIES.length === 1 ? "الدفتر فيه ليلة واحدة لحد الآن." : "الدفتر فيه " + ENTRIES.length + " ليالي لحد الآن.";
+  count === 1 ? "الدفتر فيه ليلة واحدة لحد الآن."
+    : count === 2 ? "الدفتر فيه ليلتين لحد الآن."
+      : "الدفتر فيه " + countArabic + (count <= 10 ? " ليالي لحد الآن." : " ليلة لحد الآن.");
 
 /* ---------- quiet motion ---------- */
 const thread = document.getElementById("thread");

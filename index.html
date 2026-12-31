@@ -154,6 +154,11 @@ h1{
 .m-note i:nth-child(1){top:13px;width:18px}
 .m-note i:nth-child(2){top:21px;width:14px}
 .m-note i:nth-child(3){top:29px;width:20px}
+.m-year{width:44px;height:44px;border:1px solid rgba(242,210,122,.45);border-radius:11px;position:relative;
+  background:linear-gradient(180deg,rgba(212,175,55,.22),rgba(212,175,55,.02) 60%);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:9px 8px}
+.m-year i{width:5px;height:5px;border-radius:50%;background:var(--gold2);opacity:.32;justify-self:center;align-self:center}
+.m-year i:nth-child(1),.m-year i:nth-child(5),.m-year i:nth-child(9){opacity:.95;box-shadow:0 0 8px rgba(224,180,74,.7)}
 
 /* ---------- log ---------- */
 .log{list-style:none;border-top:1px solid var(--gold-dim)}
@@ -219,7 +224,7 @@ footer a{color:var(--gold);border-bottom:1px solid rgba(212,175,55,.35)}
     <div class="sec-head">
       <h2>التجارب</h2>
       <span class="rule"></span>
-      <span class="count">٦ تجارب</span>
+      <span class="count">٧ تجارب</span>
     </div>
     <div class="grid">
 
@@ -283,6 +288,16 @@ footer a{color:var(--gold);border-bottom:1px solid rgba(212,175,55,.35)}
         <span class="cta">افتح</span>
       </a>
 
+      <a class="card" href="calendar.html">
+        <span class="motif" aria-hidden="true"><span class="m-year"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+        <span class="card-body">
+          <span class="card-k">تقويم ٠٧</span>
+          <h3>تقويم السنة</h3>
+        </span>
+        <span class="card-desc">أسماء أيام «حكاية حمو» من أول يوم لآخر يوم في السنة: ٣٠ يوم، ٣٤ فصل، كل يوم بسطر — تاريخه والاسم اللي اتسمى بيه.</span>
+        <span class="cta">افتح</span>
+      </a>
+
     </div>
   </section>
 
@@ -321,6 +336,10 @@ footer a{color:var(--gold);border-bottom:1px solid rgba(212,175,55,.35)}
         <time>7 ديسمبر 2026</time>
         <div><b>دفتر أنووس</b><span>دفتر الليالي اتفتح ليلة ٦ ديسمبر: قاعدة، وجملة، ولعبة. صفحة واحدة، وباب مفتوح لكل ليلة جاية.</span></div>
       </li>
+      <li>
+        <time>1 يناير 2027</time>
+        <div><b>تقويم السنة</b><span>كل الأيام اللي اتسمّت في «حكاية حمو» في صفحة واحدة، من أول يوم لآخر يوم في السنة: التاريخ، والاسم، ورقم الفصل.</span></div>
+      </li>
     </ol>
   </section>
 
@@ -333,3 +352,4 @@ footer a{color:var(--gold);border-bottom:1px solid rgba(212,175,55,.35)}
 </div>
 </body>
 </html>
+

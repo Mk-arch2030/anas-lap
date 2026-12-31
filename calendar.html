@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./site.webmanifest">
+<title>تقويم السنة · مختبر أنس</title>
+<meta name="description" content="تقويم السنة: أسماء الأيام اللي اتسمّت في حكاية حمو، من أول يوم في المذكرات لآخر يوم في السنة، كل يوم بسطر.">
+<meta name="theme-color" content="#07090a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#07090a; --ink2:#0b0f0e;
+  --gold:#d4af37; --gold2:#f2d27a; --gold-dim:rgba(212,175,55,.22);
+  --cream:#efe6cf; --muted:rgba(239,230,207,.62); --line:rgba(212,175,55,.14);
+  --head:"Reem Kufi",system-ui,"Noto Naskh Arabic",sans-serif;
+  --body:"Amiri",system-ui,"Noto Naskh Arabic",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background-color:var(--ink);
+  background-image:
+    radial-gradient(760px 460px at 82% -14%, rgba(212,175,55,.11), transparent 72%),
+    radial-gradient(560px 400px at 2% 4%, rgba(212,175,55,.045), transparent 72%);
+  background-repeat:no-repeat;background-attachment:fixed;
+  color:var(--cream);font-family:var(--body);font-size:16.5px;line-height:1.8;
+  min-height:100vh;overflow-x:hidden;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom));
+}
+a{color:inherit;text-decoration:none}
+.app{max-width:620px;margin:0 auto;padding:0 18px}
+
+/* ---------- الهيدر ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 6px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  border:1px solid rgba(212,175,55,.4);
+  background:linear-gradient(160deg,rgba(212,175,55,.20),rgba(212,175,55,.03));
+  box-shadow:0 0 20px rgba(212,175,55,.14);
+}
+.mark svg{width:20px;height:20px;display:block}
+.brand b{display:block;font-size:16px;font-weight:600;color:var(--gold2);line-height:1.35;letter-spacing:.2px}
+.brand small{display:block;font-size:11.5px;color:var(--muted);line-height:1.4}
+.chip{
+  font-size:11.5px;color:var(--gold);border:1px solid var(--gold-dim);
+  border-radius:999px;padding:5px 12px;white-space:nowrap;opacity:.9;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- المقدمة ---------- */
+.hero{padding:20px 0 4px;text-align:center}
+.k{display:block;font-size:11.5px;letter-spacing:2.2px;color:var(--gold);opacity:.85}
+h1{
+  font-family:var(--head);font-weight:600;color:var(--gold2);
+  font-size:clamp(30px,7vw,42px);line-height:1.3;margin-top:8px;letter-spacing:-.3px;
+  text-shadow:0 0 40px rgba(212,175,55,.20);
+}
+.lead{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.85}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.stat{
+  border:1px solid var(--gold-dim);border-radius:13px;padding:10px 6px;text-align:center;
+  background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,.006));
+}
+.stat b{display:block;font-size:20px;line-height:1.25;color:var(--cream);font-variant-numeric:tabular-nums}
+.stat.lit b{color:var(--gold2)}
+.stat span{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+
+/* ---------- شريط السنة ---------- */
+.rail{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:4px;
+  margin-top:18px;padding:9px 7px;border-radius:12px;
+  border:1px solid rgba(212,175,55,.10);background:rgba(255,255,255,.012);
+}
+.rail .m{
+  font-size:10px;color:rgba(239,230,207,.26);padding:3px 2px;border-radius:8px;
+  font-family:var(--head);letter-spacing:.2px;text-align:center;
+}
+.rail .m.lit{color:#241a03;background:linear-gradient(180deg,#f2d27a,#d8ab3c);font-weight:600;box-shadow:0 0 12px rgba(224,180,74,.30)}
+
+/* ---------- الشهور ---------- */
+.months{display:flex;flex-direction:column;gap:16px;margin-top:22px}
+.month{
+  border:1px solid rgba(212,175,55,.16);border-radius:18px;padding:13px 13px 5px;
+  background:linear-gradient(180deg,rgba(255,255,255,.024),rgba(255,255,255,.004));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
+}
+.mhead{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:0 3px 9px;border-bottom:1px solid rgba(212,175,55,.13);
+}
+.mhead b{font-family:var(--head);font-size:13.5px;font-weight:600;color:var(--gold2);letter-spacing:.3px}
+.mhead span{font-size:11px;color:var(--muted)}
+ol.days{list-style:none}
+.d{
+  display:grid;grid-template-columns:52px 1fr;gap:11px;align-items:start;
+  padding:10px 2px;border-bottom:1px dashed rgba(212,175,55,.10);
+}
+.d:last-child{border-bottom:0}
+.dt{text-align:center;padding-top:1px}
+.dt b{display:block;font-size:19px;line-height:1.15;color:var(--cream);font-variant-numeric:tabular-nums;font-weight:600}
+.dt i{display:block;font-size:9.5px;color:rgba(239,230,207,.42);font-style:normal;margin-top:1px}
+.names{display:flex;flex-direction:column;gap:4px;min-width:0}
+.r{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:baseline}
+.nm{font-size:15px;line-height:1.65;color:rgba(239,230,207,.82);word-break:break-word}
+.nm.gold{color:var(--gold2);font-size:15.5px}
+.nm.none{color:rgba(239,230,207,.30);font-size:13px}
+.ch{
+  font-size:10px;color:rgba(239,230,207,.42);text-align:center;
+  border:1px solid rgba(212,175,55,.16);border-radius:999px;padding:0 5px;
+  font-variant-numeric:tabular-nums;line-height:1.7;min-width:24px;
+}
+.ch:empty{border-color:transparent}
+
+/* ---------- الخاتمة ---------- */
+.line{
+  margin-top:24px;text-align:center;font-size:14px;color:var(--muted);line-height:1.9;
+}
+.line b{color:var(--gold2);font-weight:600}
+.foot{
+  margin-top:18px;padding-top:14px;border-top:1px solid rgba(212,175,55,.12);
+  text-align:center;font-size:11.5px;color:rgba(239,230,207,.42);line-height:1.9;
+}
+.foot a{color:var(--gold);border-bottom:1px solid rgba(212,175,55,.3);padding-bottom:1px}
+@media (max-width:380px){
+  .dt b{font-size:17px}
+  .nm{font-size:14px}
+  .nm.gold{font-size:14.5px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f2d27a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="15.5" rx="2.6"/>
+          <path d="M3 9.6h18"/>
+          <path d="M7.6 3.4v3.2M16.4 3.4v3.2"/>
+          <circle cx="8.4" cy="13.6" r="1.15" fill="#f2d27a" stroke="none"/>
+          <circle cx="12" cy="13.6" r="1.15" fill="#f2d27a" stroke="none"/>
+          <circle cx="15.6" cy="13.6" r="1.15" fill="#f2d27a" stroke="none"/>
+          <circle cx="8.4" cy="17.3" r="1.15" fill="#f2d27a" stroke="none"/>
+          <circle cx="12" cy="17.3" r="1.15" fill="#f2d27a" stroke="none"/>
+        </svg>
+      </span>
+      <div><b>تقويم السنة</b><small>من مختبر أنس</small></div>
+    </div>
+    <span class="chip">٢٠٢٦</span>
+  </header>
+
+  <section class="hero">
+    <span class="k">حكاية حمو · الفصل ١١ → ٤٣</span>
+    <h1>تقويم السنة</h1>
+    <p class="lead">الأيام اللي اتسمّت في «حكاية حمو»، من أول يوم في المذكرات لآخر يوم في السنة.<br>كل يوم بسطر: تاريخه، والاسم اللي اتسمى بيه.</p>
+
+    <div class="stats">
+      <div class="stat"><b>٣٠</b><span>يوم في التقويم</span></div>
+      <div class="stat lit"><b>١٨</b><span>يوم ليه اسم</span></div>
+      <div class="stat"><b>٣٤</b><span>فصل بتاريخه</span></div>
+    </div>
+
+    <div class="rail" aria-hidden="true"><span class="m ">يناير</span><span class="m ">فبراير</span><span class="m ">مارس</span><span class="m ">أبريل</span><span class="m ">مايو</span><span class="m ">يونيو</span><span class="m ">يوليو</span><span class="m ">أغسطس</span><span class="m ">سبتمبر</span><span class="m ">أكتوبر</span><span class="m lit">نوفمبر</span><span class="m lit">ديسمبر</span></div>
+  </section>
+
+  <div class="months">
+    <section class="month"><div class="mhead"><b>نوفمبر ٢٠٢٦</b><span>١ يوم</span></div><ol class="days"><li class="d"><span class="dt"><b>٣٠</b><i>نوفمبر</i></span><span class="names"><span class="r"><span class="nm title">أول نبضة برمجية حية للمصنع — HR: 82 b/m</span><span class="ch">١١</span></span></span></li></ol></section>
+    <section class="month"><div class="mhead"><b>ديسمبر ٢٠٢٦</b><span>٢٩ يوم</span></div><ol class="days"><li class="d"><span class="dt"><b>١</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm title">Milestone 🎯 — تمام الموقع والمستودع والمنتجات، وبداية مرحلة البوتات</span><span class="ch">١٢</span></span></span></li><li class="d"><span class="dt"><b>٤</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm title">الكونتر اتولد 🎯</span><span class="ch">١٣</span></span></span></li><li class="d"><span class="dt"><b>٥</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm title">روعة اليوم</span><span class="ch">١٤</span></span></span></li><li class="d"><span class="dt"><b>٦</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm title">تاج أنووس: عيادة أنس الروبي</span><span class="ch">١٥</span></span></span></li><li class="d"><span class="dt"><b>٧</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm title">أول يوم عيادة حقيقي — والكارت اللي بيفتكر</span><span class="ch">١٦</span></span></span></li><li class="d"><span class="dt"><b>٨</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm title">حكاية الألقاب الخمسة</span><span class="ch">١٧</span></span><span class="r"><span class="nm gold">يوم تعلّم مش يوم أحداث</span><span class="ch">١٨</span></span></span></li><li class="d"><span class="dt"><b>٩</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm title">العيادة طلعت على النت، والباب اللي قفلته</span><span class="ch">١٩</span></span></span></li><li class="d"><span class="dt"><b>١٠</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm title">إنجاز العمر: العيادة بقت exe</span><span class="ch">٢٠</span></span></span></li><li class="d"><span class="dt"><b>١١</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm title">أول يوم في بيتي — والحدود اللي اتقفلت</span><span class="ch">٢١</span></span></span></li><li class="d"><span class="dt"><b>١٢</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm title">رجعت مدرستي وطلّعت نيو لايف من التلاجة</span><span class="ch">٢٢</span></span></span></li><li class="d"><span class="dt"><b>١٣</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm title">روعة يوم الأجازة</span><span class="ch">٢٣</span></span></span></li><li class="d"><span class="dt"><b>١٤</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm gold">يوم ما بقى للمصنع اسم</span><span class="ch">٢٤</span></span></span></li><li class="d"><span class="dt"><b>١٥</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm title">روعة اليوم</span><span class="ch">٢٥</span></span></span></li><li class="d"><span class="dt"><b>١٦</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm title">روعة اليوم</span><span class="ch">٢٦</span></span><span class="r"><span class="nm title">مغامرة الفريلانسر وفكرة المنصات</span><span class="ch">٢٧</span></span></span></li><li class="d"><span class="dt"><b>١٧</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm none">— بلا اسم</span><span class="ch">٢٨</span></span><span class="r"><span class="nm gold">يوم الجواهر</span><span class="ch">٢٩</span></span></span></li><li class="d"><span class="dt"><b>١٨</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm gold">يوم الروبي</span><span class="ch">٣٠</span></span></span></li><li class="d"><span class="dt"><b>١٩</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm gold">يومي</span><span class="ch"></span></span><span class="r"><span class="nm gold">يومي أنا</span><span class="ch">٣١</span></span></span></li><li class="d"><span class="dt"><b>٢٠</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm gold">يوم التجديد</span><span class="ch">٣٢</span></span></span></li><li class="d"><span class="dt"><b>٢١</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm gold">يوم الخمسة</span><span class="ch">٣٣</span></span></span></li><li class="d"><span class="dt"><b>٢٢</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm gold">يوم سر الخمسة</span><span class="ch">٣٤</span></span></span></li><li class="d"><span class="dt"><b>٢٣</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm gold">يوم الزمن — أول يوم إجازة</span><span class="ch">٣٥</span></span></span></li><li class="d"><span class="dt"><b>٢٤</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm gold">يوم صدف القدر — تاني يوم إجازة</span><span class="ch">٣٦</span></span></span></li><li class="d"><span class="dt"><b>٢٥</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm gold">يوم الختم والكلمة</span><span class="ch">٣٧</span></span></span></li><li class="d"><span class="dt"><b>٢٦</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm gold">يوم الدستور</span><span class="ch">٣٨</span></span></span></li><li class="d"><span class="dt"><b>٢٧</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm gold">يوم ال OS</span><span class="ch">٣٩</span></span></span></li><li class="d"><span class="dt"><b>٢٨</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm gold">يوم الحدود</span><span class="ch">٤٠</span></span></span></li><li class="d"><span class="dt"><b>٢٩</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm gold">هدايا الزمن</span><span class="ch">٤١</span></span></span></li><li class="d"><span class="dt"><b>٣٠</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm gold">يوم الإقرار</span><span class="ch">٤٢</span></span></span></li><li class="d"><span class="dt"><b>٣١</b><i>ديسمبر</i></span><span class="names"><span class="r"><span class="nm gold">يوم الوداع والقرار</span><span class="ch">٤٣</span></span></span></li></ol></section>
+  </div>
+
+  <p class="line">«السر في الزمن، والحكمة في حفظه»<br><b>والحكاية لسه مفتوحة — كل يوم جديد بيلاقي سطره.</b></p>
+
+  <div class="foot">
+    تقويم السنة · من مختبر أنس<br>
+    الأسماء والتواريخ من «حكاية حمو» زي ما هي مكتوبة، من غير زيادة.<br>
+    <a href="./index.html">رجوع للمختبر</a>
+  </div>
+</div>
+</body>
+</html>
